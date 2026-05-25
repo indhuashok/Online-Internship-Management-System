@@ -1,0 +1,22 @@
+<?php
+/**
+ * Logout – logout.php
+ * Internship Management System
+ * Clears session and redirects to home
+ */
+require_once 'includes/db.php';
+
+// Destroy all session data
+$_SESSION = [];
+if (ini_get('session.use_cookies')) {
+    $params = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+        $params['path'], $params['domain'],
+        $params['secure'], $params['httponly']
+    );
+}
+session_destroy();
+
+// Redirect to home with a success message param
+header('Location: index.php?logout=1');
+exit();

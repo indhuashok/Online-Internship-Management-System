@@ -1,0 +1,11 @@
+# Protect uploaded files – prevent direct PHP execution in uploads/
+<Files "*.php">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Only allow safe file types
+<FilesMatch "\.(pdf|doc|docx)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="InternPortal – Find, Apply & Track internships at top companies."/>
+<title>InternPortal – Internship Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--primary:#1a56db;--primary-dark:#1341b8;--primary-light:#e8f0fe;--secondary:#0ea5e9;--accent:#6366f1;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--bg-body:#f8faff;--bg-card:#fff;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;--border:#e2e8f0;--sidebar-bg:#0f172a;--sidebar-hover:#1e293b;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 16px rgba(0,0,0,.08);--shadow-lg:0 10px 40px rgba(0,0,0,.10);--shadow-blue:0 8px 30px rgba(26,86,219,.25);--transition:all .25s cubic-bezier(.4,0,.2,1);--font:'Inter',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg-body);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:var(--primary);transition:var(--transition)}
+.page{display:none}.page.active{display:block}
+/* NAVBAR */
+#mainNavbar{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(226,232,240,.8);padding:12px 0;position:sticky;top:0;z-index:1050;transition:var(--transition)}
+#mainNavbar.scrolled{box-shadow:var(--shadow-md)}
+.navbar-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;color:var(--text-primary)!important;cursor:pointer}
+.brand-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;box-shadow:var(--shadow-blue)}
+.nav-link{font-weight:500;color:var(--text-secondary)!important;padding:8px 14px!important;border-radius:var(--radius-sm);transition:var(--transition);font-size:.95rem;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:var(--primary)!important;background:var(--primary-light)}
+.btn{font-weight:600;border-radius:var(--radius-sm);transition:var(--transition);padding:9px 20px;font-size:.9rem;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 14px rgba(26,86,219,.35)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--primary-dark),#0e308a);transform:translateY(-1px);color:#fff}
+.btn-outline-primary{border:2px solid var(--primary);color:var(--primary);background:transparent}
+.btn-outline-primary:hover{background:var(--primary);color:#fff}
+.btn-hero-primary{background:#fff;color:var(--primary);border:none;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.btn-hero-primary:hover{background:#f8faff;color:var(--primary-dark);transform:translateY(-2px)}
+.btn-hero-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn-hero-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);color:#fff}
+/* SECTIONS */
+.section-padding{padding:90px 0}.section-sm{padding:60px 0}
+.section-title{font-size:2.4rem;font-weight:800;color:var(--text-primary);letter-spacing:-.5px;line-height:1.2}
+.section-subtitle{font-size:1.05rem;color:var(--text-secondary);max-width:600px;margin:0 auto}
+.badge-label{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);color:var(--primary);font-size:.78rem;font-weight:700;padding:6px 14px;border-radius:100px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+.text-gradient{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* HERO */
+.hero-section{min-height:100vh;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 40%,#1a56db 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero-section::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:100px;background:var(--bg-body);clip-path:ellipse(60% 100% at 50% 100%)}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;animation:blobFloat 6s ease-in-out infinite alternate}
+.hero-blob-1{width:500px;height:500px;background:var(--secondary);top:-100px;right:-100px}
+.hero-blob-2{width:350px;height:350px;background:var(--accent);bottom:50px;left:-80px;animation-delay:3s}
+@keyframes blobFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-30px) scale(1.08)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:rgba(255,255,255,.9);font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.15);margin-bottom:24px;animation:fadeInUp .6s ease both}
+.hero-badge .dot{width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-heading{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;color:#fff;line-height:1.1;letter-spacing:-1.5px;margin-bottom:24px;animation:fadeInUp .8s .1s ease both}
+.hero-heading .highlight{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-description{font-size:1.15rem;color:rgba(255,255,255,.75);max-width:540px;margin-bottom:40px;line-height:1.7;animation:fadeInUp .8s .2s ease both}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;animation:fadeInUp .8s .4s ease both}
+.hero-stat-number{font-size:2rem;font-weight:800;color:#fff;line-height:1}
+.hero-stat-label{font-size:.82rem;color:rgba(255,255,255,.6);margin-top:4px}
+.hero-search-bar{background:#fff;border-radius:100px;padding:8px 8px 8px 24px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.2);max-width:560px;margin-top:32px;animation:fadeInUp .8s .35s ease both}
+.hero-search-bar input{flex:1;border:none;outline:none;font-size:.95rem;color:var(--text-primary);font-family:var(--font)}
+.hero-search-bar .btn{border-radius:100px!important;padding:10px 24px}
+.hero-visual{position:relative;animation:fadeInRight .8s .3s ease both}
+.hero-card-float{background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-lg);padding:20px;color:#fff}
+.hero-card-stack{position:relative}
+.hero-card-stack .card-back{position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;background:rgba(255,255,255,.06);border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,.1)}
+.float-badge{position:absolute;background:#fff;border-radius:var(--radius-md);padding:10px 16px;box-shadow:var(--shadow-lg);font-size:.85rem;font-weight:600;color:var(--text-primary);white-space:nowrap;animation:floatY 3s ease-in-out infinite alternate}
+.float-badge-1{top:-20px;right:-30px;animation-delay:0s}
+.float-badge-2{bottom:-15px;left:-20px;animation-delay:1.5s}
+@keyframes floatY{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+/* FEATURE CARDS */
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 32px;text-align:center;transition:var(--transition);position:relative;overflow:hidden;height:100%}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary));transform:scaleX(0);transition:var(--transition)}
+.feature-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-icon{width:70px;height:70px;border-radius:var(--radius-md);display:inline-flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:20px;transition:var(--transition)}
+.feature-card:hover .feature-icon{transform:scale(1.1) rotate(-5deg)}
+.feature-icon-blue{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:var(--primary)}
+.feature-icon-green{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:var(--success)}
+.feature-icon-purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:var(--accent)}
+.feature-icon-orange{background:linear-gradient(135deg,#fef3c7,#fde68a);color:var(--warning)}
+.feature-title{font-size:1.2rem;font-weight:700;color:var(--text-primary);margin-bottom:12px}
+.feature-desc{color:var(--text-secondary);font-size:.93rem;line-height:1.6}
+/* COMPANY CARDS */
+.company-card{background:var(--bg-card);border:2px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;text-align:center;transition:var(--transition);cursor:pointer;height:100%}
+.company-card:hover{border-color:var(--primary);box-shadow:0 8px 30px rgba(26,86,219,.12);transform:translateY(-5px)}
+.company-logo-wrapper{width:80px;height:80px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px;font-weight:900;color:#fff}
+.company-name{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.company-roles{font-size:.85rem;color:var(--text-secondary)}
+.company-count{display:inline-block;background:var(--primary-light);color:var(--primary);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:100px;margin-top:12px}
+/* TESTIMONIALS */
+.testimonial-card{background:#fff;border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow-md);height:100%;transition:var(--transition)}
+.testimonial-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.testimonial-quote{font-size:3rem;line-height:1;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.testimonial-text{color:var(--text-secondary);font-style:italic;line-height:1.7;margin-bottom:20px}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:#fff}
+.star-rating{color:#f59e0b;font-size:.9rem;margin-bottom:12px}
+/* FOOTER */
+.site-footer{background:#0f172a;color:rgba(255,255,255,.7);padding:80px 0 0}
+.footer-brand{display:flex;align-items:center;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:16px}
+.text-accent{color:var(--secondary)}
+.footer-desc{font-size:.9rem;line-height:1.7;margin-bottom:24px}
+.social-icons{display:flex;gap:10px}
+.social-btn{width:38px;height:38px;background:rgba(255,255,255,.08);border-radius:10px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:.9rem;transition:var(--transition);border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.social-btn:hover{background:var(--primary);color:#fff;transform:translateY(-3px)}
+.footer-heading{color:#fff;font-weight:700;font-size:.95rem;margin-bottom:18px}
+.footer-links{list-style:none;padding:0}
+.footer-links li{margin-bottom:10px}
+.footer-links a{color:rgba(255,255,255,.6);font-size:.9rem;transition:var(--transition);display:flex;align-items:center;gap:4px;cursor:pointer}
+.footer-links a:hover{color:var(--secondary);padding-left:4px}
+.footer-contact{list-style:none;padding:0}
+.footer-contact li{display:flex;gap:12px;margin-bottom:14px;font-size:.9rem;color:rgba(255,255,255,.65);align-items:flex-start}
+.contact-icon{width:32px;height:32px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--secondary);flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;margin-top:60px;font-size:.88rem;color:rgba(255,255,255,.5)}
+/* AUTH */
+.auth-page{min-height:100vh;display:flex;background:var(--bg-body)}
+.auth-left{flex:0 0 45%;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1a56db 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 48px;position:relative;overflow:hidden}
+.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 32px;overflow-y:auto}
+.auth-form-wrapper{width:100%;max-width:500px}
+.auth-card{background:#fff;border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow-lg)}
+.auth-tabs{display:flex;gap:0;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:32px}
+.auth-tab-btn{flex:1;padding:12px;font-size:.95rem;font-weight:600;border:none;cursor:pointer;transition:var(--transition);background:var(--primary-light);color:var(--primary)}
+.auth-tab-btn.active{background:var(--primary);color:#fff}
+.auth-form-panel{display:none}.auth-form-panel.active{display:block}
+.form-control{border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;font-size:.95rem;transition:var(--transition);background:#fafbff;width:100%}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(26,86,219,.08);background:#fff;outline:none}
+.form-label{font-weight:600;font-size:.88rem;color:var(--text-primary);margin-bottom:6px;display:block}
+.input-group-icon{position:relative}
+.input-group-icon .form-control{padding-left:44px}
+.input-group-icon .input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);z-index:2}
+.password-field{position:relative}
+.password-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);z-index:2;padding:0;transition:var(--transition)}
+.password-toggle:hover{color:var(--primary)}
+.auth-illus-icon{width:120px;height:120px;background:rgba(255,255,255,.12);border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:3.5rem;margin:0 auto 30px;border:2px solid rgba(255,255,255,.2);animation:floatY 4s ease-in-out infinite alternate}
+.auth-illus-title{font-size:2rem;font-weight:800;color:#fff;margin-bottom:16px}
+.auth-illus-text{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7}
+.auth-stats-row{display:flex;gap:20px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+.auth-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-md);padding:16px 20px;text-align:center;min-width:90px}
+.auth-stat-num{font-size:1.5rem;font-weight:800;color:#fff}
+.auth-stat-lbl{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:2px}
+/* LISTINGS */
+.listings-hero{background:linear-gradient(135deg,#0f172a,#1a56db);padding:80px 0 60px;color:#fff}
+.search-filter-bar{background:#fff;border-radius:var(--radius-xl);padding:24px 28px;box-shadow:var(--shadow-lg);margin-top:40px}
+.filter-select{border:2px solid var(--border);border-radius:var(--radius-sm);padding:10px 16px;font-size:.9rem;color:var(--text-primary);background:#fafbff;transition:var(--transition);width:100%;font-family:var(--font)}
+.filter-select:focus{border-color:var(--primary);outline:none}
+.internship-card{background:#fff;border:2px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:var(--transition);height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.internship-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:0;background:linear-gradient(180deg,var(--primary),var(--secondary));transition:var(--transition)}
+.internship-card:hover{border-color:var(--primary);box-shadow:0 12px 40px rgba(26,86,219,.12);transform:translateY(-6px)}
+.internship-card:hover::before{height:100%}
+.company-header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.company-logo{width:56px;height:56px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:#fff;flex-shrink:0}
+.internship-role{font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.internship-company{font-size:.9rem;color:var(--text-secondary)}
+.internship-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meta-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg-body);border:1px solid var(--border);border-radius:100px;padding:5px 12px;font-size:.82rem;color:var(--text-secondary);font-weight:500}
+.meta-chip i{color:var(--primary);font-size:.75rem}
+.skills-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;flex:1;align-content:flex-start}
+.skill-tag{background:var(--primary-light);color:var(--primary);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:100px}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;font-size:.8rem;font-weight:700}
+.status-applied{background:#fef3c7;color:#92400e}
+.status-under-review{background:#dbeafe;color:#1e40af}
+.status-selected{background:#d1fae5;color:#065f46}
+.status-rejected{background:#fee2e2;color:#991b1b}
+/* DASHBOARD */
+.dashboard-wrapper{display:flex;min-height:100vh;background:var(--bg-body)}
+.dashboard-sidebar{width:260px;background:var(--sidebar-bg);min-height:100vh;display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:100;transition:var(--transition);overflow-y:auto}
+.sidebar-logo{display:flex;align-items:center;gap:12px;padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;cursor:pointer}
+.sidebar-logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+.sidebar-logo-text{color:#fff;font-weight:800;font-size:1.1rem}
+.sidebar-nav{flex:1;padding:20px 12px}
+.sidebar-section-label{color:rgba(255,255,255,.3);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:16px 12px 8px}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);color:rgba(255,255,255,.65);font-size:.9rem;font-weight:500;text-decoration:none;transition:var(--transition);margin-bottom:2px;cursor:pointer}
+.sidebar-link i{font-size:1rem;width:20px;text-align:center}
+.sidebar-link:hover{background:var(--sidebar-hover);color:rgba(255,255,255,.9)}
+.sidebar-link.active{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(26,86,219,.35)}
+.sidebar-badge{background:var(--danger);color:#fff;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:100px;margin-left:auto}
+.sidebar-user{padding:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px}
+.sidebar-user-avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem}
+.sidebar-user-name{font-size:.9rem;font-weight:600;color:#fff;line-height:1.2}
+.sidebar-user-role{font-size:.75rem;color:rgba(255,255,255,.45)}
+.dashboard-content{margin-left:260px;flex:1;padding:32px;min-height:100vh}
+.dash-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.dash-greeting h4{font-weight:800;font-size:1.5rem;color:var(--text-primary)}
+.dash-greeting p{color:var(--text-muted);font-size:.9rem}
+.stat-card{background:#fff;border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--border);transition:var(--transition);position:relative;overflow:hidden}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.stat-card-icon{width:56px;height:56px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px}
+.stat-card-number{font-size:2.2rem;font-weight:800;color:var(--text-primary);line-height:1}
+.stat-card-label{font-size:.85rem;color:var(--text-secondary);margin-top:6px;font-weight:500}
+.dash-panel{background:#fff;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm);border:1px solid var(--border);margin-bottom:24px}
+.dash-panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.dash-panel-title{font-size:1.1rem;font-weight:700;color:var(--text-primary)}
+.table{width:100%;font-size:.9rem;border-collapse:collapse}
+.table thead th{background:var(--bg-body);font-weight:700;color:var(--text-secondary);text-transform:uppercase;font-size:.75rem;letter-spacing:.05em;padding:12px 16px;border-bottom:2px solid var(--border)}
+.table tbody td{padding:14px 16px;border-bottom:1px solid #f1f5f9;vertical-align:middle;color:var(--text-primary)}
+.table tbody tr:last-child td{border-bottom:none}
+.table tbody tr:hover{background:#fafbff}
+.profile-card{background:linear-gradient(135deg,var(--primary),#1a56db);border-radius:var(--radius-xl);padding:36px;color:#fff;position:relative;overflow:hidden}
+.profile-avatar{width:80px;height:80px;background:rgba(255,255,255,.2);border-radius:50%;border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;margin-bottom:16px}
+.application-row{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--bg-body);border-radius:var(--radius-md);margin-bottom:10px;border:1px solid var(--border);flex-wrap:wrap;gap:12px;transition:var(--transition)}
+.application-row:hover{box-shadow:var(--shadow-sm);border-color:var(--primary)}
+.notif-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #f1f5f9}
+.notif-item:last-child{border-bottom:none}
+.notif-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem}
+.chart-container{position:relative;height:280px}
+.upload-area{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:40px;text-align:center;transition:var(--transition);cursor:pointer}
+.upload-area:hover{border-color:var(--primary);background:var(--primary-light)}
+#sidebarToggle{display:none;background:var(--primary);border:none;border-radius:var(--radius-sm);color:#fff;width:42px;height:42px;font-size:1.1rem;align-items:center;justify-content:center;cursor:pointer}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+.flash-alert{border-radius:var(--radius-md);border:none;font-weight:500;padding:14px 20px;display:flex;align-items:center;gap:10px}
+.admin-login-page{min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e3a8a);display:flex;align-items:center;justify-content:center;padding:32px}
+.admin-login-card{width:100%;max-width:420px;background:#fff;border-radius:var(--radius-xl);padding:48px 40px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:var(--radius-xl);width:90%;max-width:600px;max-height:90vh;overflow-y:auto;padding:0}
+.modal-hdr{background:var(--bg-body);padding:20px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+.modal-bdy{padding:28px}
+.modal-ftr{border-top:1px solid var(--border);padding:16px 28px;display:flex;justify-content:flex-end;gap:12px}
+.bg-blue-soft{background:var(--primary-light);color:var(--primary)}
+.bg-green-soft{background:#d1fae5;color:var(--success)}
+.bg-red-soft{background:#fee2e2;color:var(--danger)}
+.bg-yellow-soft{background:#fef3c7;color:var(--warning)}
+.bg-purple-soft{background:#ede9fe;color:var(--accent)}
+.divider{height:1px;background:var(--border);margin:24px 0}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:991.98px){
+  .auth-left{display:none}
+  .dashboard-sidebar{transform:translateX(-100%);z-index:200}
+  .dashboard-sidebar.open{transform:translateX(0)}
+  .sidebar-overlay.active{display:block}
+  .dashboard-content{margin-left:0;padding:20px 16px}
+  #sidebarToggle{display:flex}
+  .section-padding{padding:60px 0}
+}
+@media(max-width:767.98px){
+  .hero-heading{font-size:2.2rem}
+  .auth-card{padding:28px 20px}
+  .stat-card{padding:20px}
+  .hero-search-bar{flex-direction:column;gap:8px;padding:8px;border-radius:20px}
+  .hero-search-bar .btn{width:100%;border-radius:100px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR (shared) ═══════════════ -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar" style="display:none;">
+  <div class="container">
+    <span class="navbar-brand" onclick="goTo('home')">
+      <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+      <span style="font-weight:800">Intern<span style="color:var(--primary)">Portal</span></span>
+    </span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars text-primary"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><span class="nav-link" onclick="goTo('home')"><i class="fas fa-home me-1"></i>Home</span></li>
+        <li class="nav-item"><span class="nav-link" onclick="goTo('internships')"><i class="fas fa-briefcase me-1"></i>Internships</span></li>
+        <li class="nav-item"><span class="nav-link" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><i class="fas fa-envelope me-1"></i>Contact</span></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navAuthBtns"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     PAGE 1: HOME
+════════════════════════════════════════════ -->
+<div id="page-home" class="page">
+<!-- Hero -->
+<section class="hero-section">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="container position-relative" style="z-index:2">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-badge"><span class="dot"></span><i class="fas fa-star me-1"></i>India's #1 Internship Portal for Students</div>
+        <h1 class="hero-heading">Launch Your <span class="highlight">Career</span><br>With Top Companies</h1>
+        <p class="hero-description">Connect with 500+ industry leaders. Find paid internships that match your skills, apply in seconds, and track your progress — all in one portal.</p>
+        <div class="d-flex flex-wrap gap-3 mb-3" style="animation:fadeInUp .8s .3s ease both">
+          <span class="btn btn-hero-primary rounded-pill px-4" onclick="goTo('internships')"><i class="fas fa-search me-2"></i>Explore Internships</span>
+          <span class="btn btn-hero-outline rounded-pill px-4" onclick="goTo('login')"><i class="fas fa-user-plus me-2"></i>Join Free</span>
+        </div>
+        <div class="hero-search-bar">
+          <i class="fas fa-search text-muted"></i>
+          <input type="text" id="heroSearch" placeholder="Search by role, company or skill…"/>
+          <span class="btn btn-primary" onclick="heroSearchGo()">Search <i class="fas fa-arrow-right ms-1"></i></span>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-number">1,203+</div><div class="hero-stat-label">Students Registered</div></div>
+          <div><div class="hero-stat-number">512+</div><div class="hero-stat-label">Internships Posted</div></div>
+          <div><div class="hero-stat-number">3,006+</div><div class="hero-stat-label">Applications Submitted</div></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="card-back"></div>
+            <div class="hero-card-float">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg,#4285F4,#34A853);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:1.1rem">G</div>
+                <div><div style="color:#fff;font-weight:700">Google</div><div style="color:rgba(255,255,255,.65);font-size:.85rem">Software Engineer Intern</div></div>
+                <div class="ms-auto"><span style="background:rgba(74,222,128,.2);color:#4ade80;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:100px">Hiring</span></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:.78rem;padding:4px 12px;border-radius:100px">Python</span>
+                <span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:.78rem;padding:4px 12px;border-radius:100px">JavaScript</span>
+                <span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:.78rem;padding:4px 12px;border-radius:100px">DSA</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center" style="border-top:1px solid rgba(255,255,255,.15);padding-top:16px">
+                <div><div style="color:rgba(255,255,255,.6);font-size:.78rem">Stipend</div><div style="color:#fff;font-weight:700">₹50,000/mo</div></div>
+                <div><div style="color:rgba(255,255,255,.6);font-size:.78rem">Duration</div><div style="color:#fff;font-weight:700">3 Months</div></div>
+                <span class="btn" style="background:#fff;color:#1a56db;border-radius:100px;padding:8px 20px;font-size:.85rem;font-weight:700" onclick="goTo('internships')">Apply Now</span>
+              </div>
+            </div>
+            <div class="float-badge float-badge-1"><i class="fas fa-check-circle text-success"></i> 250+ Companies Hiring</div>
+            <div class="float-badge float-badge-2"><i class="fas fa-bolt text-warning"></i> 1,200+ Active Students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section-padding" style="background:var(--bg-body)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-label"><i class="fas fa-magic"></i> Why InternPortal</div>
+      <h2 class="section-title">Everything You Need to <span class="text-gradient">Succeed</span></h2>
+      <p class="section-subtitle mt-3">A complete platform to simplify your internship journey from search to selection.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div class="feature-icon feature-icon-blue mx-auto"><i class="fas fa-search"></i></div><h5 class="feature-title">Easy Internship Search</h5><p class="feature-desc">Smart search and filters to find internships matching your skills, location, and stipend preferences instantly.</p></div></div>
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div class="feature-icon feature-icon-green mx-auto"><i class="fas fa-file-upload"></i></div><h5 class="feature-title">Resume Upload</h5><p class="feature-desc">Upload your resume once and apply to multiple companies. Recruiters can download your resume directly.</p></div></div>
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div class="feature-icon feature-icon-purple mx-auto"><i class="fas fa-chart-line"></i></div><h5 class="feature-title">Application Tracking</h5><p class="feature-desc">Real-time status updates: Applied → Under Review → Selected. Stay informed at every stage.</p></div></div>
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div class="feature-icon feature-icon-orange mx-auto"><i class="fas fa-user-shield"></i></div><h5 class="feature-title">Admin Management</h5><p class="feature-desc">Powerful admin panel for colleges to manage students, post internships, review applications.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Companies -->
+<section class="section-padding" style="background:#fff">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-label"><i class="fas fa-building"></i> Top Recruiters</div>
+      <h2 class="section-title">Companies <span class="text-gradient">Actively Hiring</span></h2>
+      <p class="section-subtitle mt-3">Browse internships from India's leading tech and business corporations.</p>
+    </div>
+    <div class="row g-4" id="companiesGrid"></div>
+    <div class="text-center mt-5">
+      <span class="btn btn-primary btn-lg rounded-pill px-5" onclick="goTo('internships')"><i class="fas fa-briefcase me-2"></i>View All Internships</span>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section class="section-padding" style="background:linear-gradient(135deg,#f0f4ff,#e8f0fe)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-label"><i class="fas fa-route"></i> Simple Process</div>
+      <h2 class="section-title">How It <span class="text-gradient">Works</span></h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div style="width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px">1</div><div class="feature-icon feature-icon-blue mx-auto"><i class="fas fa-user-plus"></i></div><h5 class="feature-title">Create Account</h5><p class="feature-desc">Register with your college email and complete your student profile.</p></div></div>
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div style="width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px">2</div><div class="feature-icon feature-icon-green mx-auto"><i class="fas fa-search"></i></div><h5 class="feature-title">Browse Internships</h5><p class="feature-desc">Search and filter thousands of internships by role, location, and stipend.</p></div></div>
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div style="width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px">3</div><div class="feature-icon feature-icon-purple mx-auto"><i class="fas fa-paper-plane"></i></div><h5 class="feature-title">Apply Instantly</h5><p class="feature-desc">Submit applications in one click with your uploaded resume.</p></div></div>
+      <div class="col-lg-3 col-sm-6"><div class="feature-card"><div style="width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px">4</div><div class="feature-icon feature-icon-orange mx-auto"><i class="fas fa-trophy"></i></div><h5 class="feature-title">Get Selected</h5><p class="feature-desc">Track your application status and receive interview notifications.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section-padding" style="background:linear-gradient(135deg,#f0f4ff,#e8f0fe)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="badge-label"><i class="fas fa-star"></i> Student Stories</div>
+      <h2 class="section-title">What <span class="text-gradient">Students Say</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="testimonial-card"><div class="star-rating">★★★★★</div><div class="testimonial-quote">&ldquo;</div><p class="testimonial-text">InternPortal helped me land an internship at Google! The application process was smooth and I could track every update in real time.</p><div class="testimonial-author"><div class="testimonial-avatar" style="background:linear-gradient(135deg,#1a56db,#0ea5e9)">A</div><div><div style="font-weight:700;font-size:.95rem">Arjun Sharma</div><div style="font-size:.82rem;color:var(--text-muted)">CS Student, IIT Delhi</div></div></div></div></div>
+      <div class="col-lg-4"><div class="testimonial-card"><div class="star-rating">★★★★★</div><div class="testimonial-quote">&ldquo;</div><p class="testimonial-text">I got selected at Microsoft within 2 weeks of registering. The resume upload feature and company listings are excellent!</p><div class="testimonial-author"><div class="testimonial-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">P</div><div><div style="font-weight:700;font-size:.95rem">Priya Patel</div><div style="font-size:.82rem;color:var(--text-muted)">IT Student, NIT Trichy</div></div></div></div></div>
+      <div class="col-lg-4"><div class="testimonial-card"><div class="star-rating">★★★★★</div><div class="testimonial-quote">&ldquo;</div><p class="testimonial-text">Best internship portal I've used! Very easy to apply and the admin team is very supportive. Highly recommend to all students.</p><div class="testimonial-author"><div class="testimonial-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">R</div><div><div style="font-weight:700;font-size:.95rem">Rahul Verma</div><div style="font-size:.82rem;color:var(--text-muted)">ECE Student, VIT Vellore</div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm" style="background:linear-gradient(135deg,#0f172a,#1a56db)">
+  <div class="container text-center text-white">
+    <h2 style="font-size:2.2rem;font-weight:800;margin-bottom:16px">Ready to Start Your <span style="color:#60a5fa">Internship Journey</span>?</h2>
+    <p style="opacity:.75;font-size:1rem;margin-bottom:32px">Join over 1,200+ students already using InternPortal to launch their careers.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <span class="btn btn-hero-primary rounded-pill px-4" onclick="goTo('login')"><i class="fas fa-rocket me-2"></i>Get Started Free</span>
+      <span class="btn btn-hero-outline rounded-pill px-4" onclick="goTo('internships')"><i class="fas fa-eye me-2"></i>Browse Internships</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4"><div class="footer-brand"><i class="fas fa-graduation-cap me-2" style="color:var(--secondary)"></i>Intern<span class="text-accent">Portal</span></div><p class="footer-desc">India's fastest growing internship platform. Connecting talented students with top companies.</p><div class="social-icons"><span class="social-btn"><i class="fab fa-facebook-f"></i></span><span class="social-btn"><i class="fab fa-twitter"></i></span><span class="social-btn"><i class="fab fa-linkedin-in"></i></span><span class="social-btn"><i class="fab fa-instagram"></i></span></div></div>
+      <div class="col-lg-2 col-sm-6"><h6 class="footer-heading">Quick Links</h6><ul class="footer-links"><li><a onclick="goTo('home')"><i class="fas fa-chevron-right me-1"></i>Home</a></li><li><a onclick="goTo('internships')"><i class="fas fa-chevron-right me-1"></i>Internships</a></li><li><a onclick="goTo('login')"><i class="fas fa-chevron-right me-1"></i>Student Login</a></li><li><a onclick="goTo('admin-login')"><i class="fas fa-chevron-right me-1"></i>Admin Login</a></li></ul></div>
+      <div class="col-lg-2 col-sm-6"><h6 class="footer-heading">For Students</h6><ul class="footer-links"><li><a onclick="goTo('internships')"><i class="fas fa-chevron-right me-1"></i>Browse Internships</a></li><li><a onclick="goTo('login')"><i class="fas fa-chevron-right me-1"></i>Upload Resume</a></li><li><a onclick="goTo('student-dashboard')"><i class="fas fa-chevron-right me-1"></i>Track Applications</a></li></ul></div>
+      <div class="col-lg-4"><h6 class="footer-heading">Contact Us</h6><ul class="footer-contact"><li><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span><span>123, Tech Park, Bengaluru, Karnataka – 560001</span></li><li><span class="contact-icon"><i class="fas fa-phone-alt"></i></span><span>+91 98765 43210</span></li><li><span class="contact-icon"><i class="fas fa-envelope"></i></span><span>support@internportal.in</span></li><li><span class="contact-icon"><i class="fas fa-clock"></i></span><span>Mon – Sat: 9:00 AM – 6:00 PM IST</span></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="row align-items-center"><div class="col-md-6"><p class="mb-0">© 2025 <strong>InternPortal</strong>. All rights reserved.</p></div><div class="col-md-6 text-md-end"><span>Made with <i class="fas fa-heart text-danger"></i> for aspiring professionals</span></div></div></div>
+  </div>
+</footer>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 2: LOGIN / REGISTER
+════════════════════════════════════════════ -->
+<div id="page-login" class="page">
+<div class="auth-page">
+  <div class="auth-left">
+    <a onclick="goTo('home')" style="position:absolute;top:20px;left:20px;color:rgba(255,255,255,.65);font-size:.88rem;display:flex;align-items:center;gap:6px;cursor:pointer"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    <div style="position:relative;z-index:1;text-align:center">
+      <div class="auth-illus-icon"><i class="fas fa-graduation-cap"></i></div>
+      <h2 class="auth-illus-title">InternPortal</h2>
+      <p class="auth-illus-text">Your gateway to top internships. Join thousands of students building their careers with leading companies.</p>
+      <div class="auth-stats-row">
+        <div class="auth-stat"><div class="auth-stat-num">1200+</div><div class="auth-stat-lbl">Students</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">500+</div><div class="auth-stat-lbl">Internships</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">250+</div><div class="auth-stat-lbl">Companies</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-wrapper">
+      <div class="auth-card">
+        <div class="auth-tabs mb-0">
+          <button class="auth-tab-btn active" id="loginTabBtn" onclick="switchAuthTab('login')"><i class="fas fa-sign-in-alt me-2"></i>Login</button>
+          <button class="auth-tab-btn" id="registerTabBtn" onclick="switchAuthTab('register')"><i class="fas fa-user-plus me-2"></i>Register</button>
+        </div>
+        <div class="divider mt-3 mb-4"></div>
+
+        <!-- LOGIN FORM -->
+        <div class="auth-form-panel active" id="loginForm">
+          <h4 style="font-weight:800;margin-bottom:6px">Welcome Back! 👋</h4>
+          <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:24px">Login to your student account to continue.</p>
+          <div id="loginAlert"></div>
+          <div class="mb-3">
+            <label class="form-label"><i class="fas fa-envelope me-1 text-primary"></i> Email Address</label>
+            <div class="input-group-icon"><span class="input-icon"><i class="fas fa-envelope"></i></span>
+            <input type="email" class="form-control" id="loginEmail" placeholder="you@college.edu"></div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label"><i class="fas fa-lock me-1 text-primary"></i> Password</label>
+            <div class="input-group-icon password-field"><span class="input-icon"><i class="fas fa-lock"></i></span>
+            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••">
+            <button class="password-toggle" onclick="togglePwd('loginPassword',this)"><i class="fas fa-eye"></i></button></div>
+          </div>
+          <button class="btn btn-primary w-100 py-3 rounded-pill" style="font-size:1rem" onclick="doLogin()"><i class="fas fa-sign-in-alt me-2"></i>Login to Account</button>
+          <div class="text-center mt-3" style="font-size:.9rem;color:var(--text-muted)">Don't have an account? <button class="btn btn-link p-0 fw-bold" onclick="switchAuthTab('register')">Register here</button></div>
+          <div class="divider"></div>
+          <div class="text-center" style="font-size:.85rem;color:var(--text-muted)">Are you an Admin? <a onclick="goTo('admin-login')" style="cursor:pointer;font-weight:600">Admin Login</a></div>
+          <div style="background:var(--primary-light);border-radius:var(--radius-md);padding:12px 16px;margin-top:16px;font-size:.82rem;color:var(--primary)">
+            <i class="fas fa-info-circle me-1"></i><strong>Demo:</strong> arjun@student.com &nbsp;|&nbsp; Password: <strong>password</strong>
+          </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="auth-form-panel" id="registerForm">
+          <h4 style="font-weight:800;margin-bottom:6px">Create Account 🚀</h4>
+          <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:24px">Fill in your details to get started for free.</p>
+          <div id="registerAlert"></div>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label"><i class="fas fa-user me-1 text-primary"></i> Full Name *</label><div class="input-group-icon"><span class="input-icon"><i class="fas fa-user"></i></span><input type="text" class="form-control" id="regName" placeholder="Arjun Sharma"></div></div>
+            <div class="col-sm-6"><label class="form-label"><i class="fas fa-id-card me-1 text-primary"></i> Register No. *</label><div class="input-group-icon"><span class="input-icon"><i class="fas fa-id-card"></i></span><input type="text" class="form-control" id="regRegno" placeholder="CS2024001"></div></div>
+            <div class="col-sm-6"><label class="form-label"><i class="fas fa-building me-1 text-primary"></i> Department *</label>
+              <select class="form-control filter-select" id="regDept" style="height:47px"><option value="">Select Department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Electrical</option><option>MBA</option><option>MCA</option></select>
+            </div>
+            <div class="col-12"><label class="form-label"><i class="fas fa-envelope me-1 text-primary"></i> Email Address *</label><div class="input-group-icon"><span class="input-icon"><i class="fas fa-envelope"></i></span><input type="email" class="form-control" id="regEmail" placeholder="you@college.edu"></div></div>
+            <div class="col-sm-6"><label class="form-label"><i class="fas fa-lock me-1 text-primary"></i> Password *</label><div class="input-group-icon password-field"><span class="input-icon"><i class="fas fa-lock"></i></span><input type="password" class="form-control" id="regPwd" placeholder="Min 6 chars"><button class="password-toggle" onclick="togglePwd('regPwd',this)"><i class="fas fa-eye"></i></button></div></div>
+            <div class="col-sm-6"><label class="form-label"><i class="fas fa-lock me-1 text-primary"></i> Confirm Password *</label><div class="input-group-icon password-field"><span class="input-icon"><i class="fas fa-lock"></i></span><input type="password" class="form-control" id="regPwd2" placeholder="Repeat password"><button class="password-toggle" onclick="togglePwd('regPwd2',this)"><i class="fas fa-eye"></i></button></div></div>
+            <div class="col-sm-6"><label class="form-label"><i class="fas fa-phone me-1 text-primary"></i> Phone</label><div class="input-group-icon"><span class="input-icon"><i class="fas fa-phone"></i></span><input type="tel" class="form-control" id="regPhone" placeholder="9876543210"></div></div>
+            <div class="col-sm-6"><label class="form-label"><i class="fas fa-code me-1 text-primary"></i> Skills</label><div class="input-group-icon"><span class="input-icon"><i class="fas fa-code"></i></span><input type="text" class="form-control" id="regSkills" placeholder="Python, Java, React"></div></div>
+            <div class="col-12"><button class="btn btn-primary w-100 py-3 rounded-pill" style="font-size:1rem" onclick="doRegister()"><i class="fas fa-user-plus me-2"></i>Create My Account</button></div>
+          </div>
+          <div class="text-center mt-3" style="font-size:.9rem;color:var(--text-muted)">Already have an account? <button class="btn btn-link p-0 fw-bold" onclick="switchAuthTab('login')">Login here</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 3: INTERNSHIP LISTINGS
+════════════════════════════════════════════ -->
+<div id="page-internships" class="page">
+<section class="listings-hero">
+  <div class="container">
+    <div class="text-center text-white">
+      <div class="badge-label" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.9)"><i class="fas fa-briefcase"></i> <span id="internshipCount">12</span> Internships Available</div>
+      <h1 style="font-size:2.8rem;font-weight:900;margin-bottom:12px">Find Your <span style="color:#60a5fa">Perfect</span> Internship</h1>
+      <p style="opacity:.75;font-size:1rem;max-width:550px;margin:0 auto">Browse and apply to hand-picked internships from India's top companies.</p>
+    </div>
+    <div class="search-filter-bar">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-5"><label class="form-label fw-bold" style="font-size:.85rem"><i class="fas fa-search me-1 text-primary"></i>Search</label><div class="input-group-icon"><span class="input-icon"><i class="fas fa-search"></i></span><input type="text" class="form-control" id="internshipSearch" placeholder="Role, company, or skill…" oninput="renderInternships()"></div></div>
+        <div class="col-lg-3"><label class="form-label fw-bold" style="font-size:.85rem"><i class="fas fa-map-marker-alt me-1 text-primary"></i>Location</label><select class="filter-select" id="filterLocation" onchange="renderInternships()"><option value="">All Locations</option><option>Bangalore</option><option>Hyderabad</option><option>Mumbai</option><option>Chennai</option><option>Delhi</option><option>Pune</option><option>Noida</option><option>Gurugram</option><option>Remote</option></select></div>
+        <div class="col-lg-3"><label class="form-label fw-bold" style="font-size:.85rem"><i class="fas fa-clock me-1 text-primary"></i>Duration</label><select class="filter-select" id="filterDuration" onchange="renderInternships()"><option value="">Any Duration</option><option>3 Months</option><option>4 Months</option><option>6 Months</option></select></div>
+        <div class="col-lg-1"><button class="btn btn-outline-primary w-100" onclick="clearFilters()" title="Clear"><i class="fas fa-redo"></i></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-padding" style="padding-top:48px">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+      <div><h5 style="font-weight:700;margin-bottom:4px" id="searchResultLabel">All Internships</h5><p class="text-muted mb-0" style="font-size:.9rem" id="showingLabel">Showing 12 internships</p></div>
+      <span id="listingsDashBtn"></span>
+    </div>
+    <div class="row g-4" id="internshipGrid"></div>
+    <div class="text-center mt-5" id="noResultsDiv" style="display:none">
+      <div style="font-size:3rem;margin-bottom:16px">🔍</div>
+      <h5 class="fw-bold">No internships found</h5>
+      <p class="text-muted">Try adjusting your search or filters.</p>
+      <button class="btn btn-primary rounded-pill" onclick="clearFilters()">Clear Filters</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 4: STUDENT DASHBOARD
+════════════════════════════════════════════ -->
+<div id="page-student-dashboard" class="page">
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar" id="dashSidebar">
+    <div class="sidebar-logo" onclick="goTo('home')"><div class="sidebar-logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="sidebar-logo-text">InternPortal</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main Menu</div>
+      <span class="sidebar-link active" onclick="showDashTab('overview',this)"><i class="fas fa-tachometer-alt"></i> Overview</span>
+      <span class="sidebar-link" onclick="showDashTab('profile',this)"><i class="fas fa-user-circle"></i> My Profile</span>
+      <span class="sidebar-link" onclick="showDashTab('applications',this)"><i class="fas fa-file-alt"></i> My Applications <span class="sidebar-badge" id="appCountBadge">3</span></span>
+      <span class="sidebar-link" onclick="showDashTab('resume',this)"><i class="fas fa-file-upload"></i> Resume</span>
+      <span class="sidebar-link" onclick="showDashTab('notifications',this)"><i class="fas fa-bell"></i> Notifications</span>
+      <div class="sidebar-section-label" style="margin-top:20px">Browse</div>
+      <span class="sidebar-link" onclick="goTo('internships')"><i class="fas fa-briefcase"></i> All Internships</span>
+      <span class="sidebar-link" onclick="goTo('home')"><i class="fas fa-home"></i> Home</span>
+      <div class="sidebar-section-label" style="margin-top:20px">Account</div>
+      <span class="sidebar-link" onclick="doLogout()" style="color:#ef4444!important"><i class="fas fa-sign-out-alt"></i> Logout</span>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar" id="sidebarInitials">AS</div><div><div class="sidebar-user-name" id="sidebarName">Arjun Sharma</div><div class="sidebar-user-role" id="sidebarDept">Computer Science</div></div></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <main class="dashboard-content">
+    <div class="dash-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="dash-greeting"><h4 id="dashGreeting">Hello, Arjun! 👋</h4><p id="dashDate"></p></div>
+      </div>
+      <span class="btn btn-primary rounded-pill" onclick="goTo('internships')"><i class="fas fa-search me-2"></i>Find Internships</span>
+    </div>
+    <!-- OVERVIEW TAB -->
+    <div class="dash-tab" id="dtab-overview">
+      <div class="row g-4 mb-4" id="dashStatCards"></div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="profile-card mb-4" id="dashProfileCard"></div>
+          <div class="dash-panel">
+            <div class="dash-panel-title mb-3"><i class="fas fa-code me-2 text-primary"></i>My Skills</div>
+            <div class="skills-tags" id="dashSkillTags"></div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="dash-panel mb-4">
+            <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-chart-pie me-2 text-primary"></i>Application Status Overview</div></div>
+            <div class="chart-container" style="height:240px"><canvas id="studentAppChart"></canvas></div>
+          </div>
+          <div class="dash-panel">
+            <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-history me-2 text-primary"></i>Recent Applications</div><span class="btn btn-sm btn-outline-primary rounded-pill" onclick="showDashTab('applications',null)">View All</span></div>
+            <div id="recentAppsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- PROFILE TAB -->
+    <div class="dash-tab d-none" id="dtab-profile">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="dash-panel">
+            <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-user-edit me-2 text-primary"></i>Edit Profile</div></div>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label">Full Name</label><input type="text" class="form-control" id="editName"></div>
+              <div class="col-sm-6"><label class="form-label">Register Number (read-only)</label><input type="text" class="form-control" id="editRegno" readonly style="background:#f1f5f9"></div>
+              <div class="col-sm-6"><label class="form-label">Department</label><select class="form-control filter-select" id="editDept" style="height:47px"><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Electrical</option><option>MBA</option><option>MCA</option></select></div>
+              <div class="col-sm-6"><label class="form-label">Phone Number</label><input type="tel" class="form-control" id="editPhone" placeholder="9876543210"></div>
+              <div class="col-sm-6"><label class="form-label">CGPA</label><input type="text" class="form-control" id="editCgpa" placeholder="8.5"></div>
+              <div class="col-sm-6"><label class="form-label">Email (read-only)</label><input type="email" class="form-control" id="editEmail" readonly style="background:#f1f5f9"></div>
+              <div class="col-12"><label class="form-label">Skills (comma-separated)</label><input type="text" class="form-control" id="editSkills" placeholder="Python, Java, React, MySQL"></div>
+              <div class="col-12"><button class="btn btn-primary rounded-pill px-4" onclick="saveProfile()"><i class="fas fa-save me-2"></i>Save Changes</button></div>
+            </div>
+            <div id="profileSaveMsg" class="mt-3"></div>
+          </div>
+        </div>
+        <div class="col-lg-4"><div class="profile-card" id="dashProfileCard2"></div></div>
+      </div>
+    </div>
+    <!-- APPLICATIONS TAB -->
+    <div class="dash-tab d-none" id="dtab-applications">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-file-alt me-2 text-primary"></i>All Applications</div><span class="btn btn-primary btn-sm rounded-pill" onclick="goTo('internships')"><i class="fas fa-plus me-1"></i>Apply More</span></div>
+        <div class="d-flex gap-2 mb-4 flex-wrap" id="appFilterBtns"></div>
+        <div style="overflow-x:auto">
+          <table class="table align-middle" id="appTable">
+            <thead><tr><th>#</th><th>Company</th><th>Role</th><th>Location</th><th>Stipend</th><th>Applied On</th><th>Status</th></tr></thead>
+            <tbody id="appTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- RESUME TAB -->
+    <div class="dash-tab d-none" id="dtab-resume">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="dash-panel">
+            <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-file-upload me-2 text-primary"></i>Upload / Update Resume</div></div>
+            <div class="upload-area" onclick="document.getElementById('resumeFileInput').click()">
+              <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx" style="display:none" onchange="handleResumeUpload(this)">
+              <div style="font-size:2.5rem;color:var(--text-muted);margin-bottom:16px"><i class="fas fa-cloud-upload-alt"></i></div>
+              <div style="font-size:.95rem;font-weight:600;margin-bottom:6px">Drag & Drop your resume here</div>
+              <div style="font-size:.85rem;color:var(--text-muted)">or click to browse files</div>
+              <div id="uploadedFileName" style="font-size:.85rem;color:var(--primary);font-weight:600;margin-top:8px"></div>
+              <small class="text-muted d-block mt-2">Supported: PDF, DOC, DOCX • Max size: 5 MB</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="dash-panel">
+            <div class="dash-panel-title mb-3"><i class="fas fa-file me-2 text-primary"></i>Current Resume</div>
+            <div id="currentResumePanel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- NOTIFICATIONS TAB -->
+    <div class="dash-tab d-none" id="dtab-notifications">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-bell me-2 text-primary"></i>Notifications & Updates</div></div>
+        <div id="notifList"></div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 5: ADMIN LOGIN
+════════════════════════════════════════════ -->
+<div id="page-admin-login" class="page">
+<div class="admin-login-page">
+  <div style="position:fixed;top:-150px;right:-150px;width:400px;height:400px;background:rgba(26,86,219,.15);border-radius:50%;filter:blur(80px);pointer-events:none"></div>
+  <div class="admin-login-card">
+    <div class="text-center mb-4">
+      <div style="width:70px;height:70px;background:linear-gradient(135deg,#1a56db,#0ea5e9);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 20px;box-shadow:0 8px 30px rgba(26,86,219,.3)"><i class="fas fa-shield-alt"></i></div>
+      <h2 style="font-weight:800;font-size:1.6rem;color:var(--text-primary);margin-bottom:6px">Admin Portal</h2>
+      <p style="color:var(--text-muted);font-size:.9rem">Sign in with your administrator credentials</p>
+    </div>
+    <div id="adminLoginAlert"></div>
+    <div class="mb-3">
+      <label class="form-label"><i class="fas fa-envelope me-1 text-primary"></i> Admin Email</label>
+      <div class="input-group-icon"><span class="input-icon"><i class="fas fa-envelope"></i></span><input type="email" class="form-control" id="adminEmail" placeholder="admin@internportal.com" autofocus></div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label"><i class="fas fa-lock me-1 text-primary"></i> Password</label>
+      <div class="input-group-icon password-field"><span class="input-icon"><i class="fas fa-lock"></i></span><input type="password" class="form-control" id="adminPassword" placeholder="••••••••"><button class="password-toggle" onclick="togglePwd('adminPassword',this)"><i class="fas fa-eye"></i></button></div>
+    </div>
+    <button class="btn btn-primary w-100 py-3 rounded-pill" style="font-size:1rem" onclick="doAdminLogin()"><i class="fas fa-sign-in-alt me-2"></i>Login as Admin</button>
+    <div class="divider"></div>
+    <div class="text-center" style="font-size:.88rem;color:var(--text-muted)">
+      <a onclick="goTo('home')" style="color:var(--primary);font-weight:600;cursor:pointer"><i class="fas fa-arrow-left me-1"></i>Back to Home</a> &nbsp;·&nbsp;
+      <a onclick="goTo('login')" style="color:var(--primary);font-weight:600;cursor:pointer">Student Login</a>
+    </div>
+    <div style="background:var(--primary-light);border-radius:var(--radius-md);padding:12px 16px;margin-top:20px;font-size:.82rem;color:var(--primary)">
+      <i class="fas fa-info-circle me-1"></i><strong>Demo Admin:</strong> admin@internportal.com<br><strong>Password:</strong> <strong>password</strong>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 6: ADMIN DASHBOARD
+════════════════════════════════════════════ -->
+<div id="page-admin-dashboard" class="page">
+<div class="dashboard-wrapper">
+  <aside class="dashboard-sidebar" id="adminSidebar">
+    <div class="sidebar-logo" onclick="goTo('home')"><div class="sidebar-logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="sidebar-logo-text">InternPortal</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Dashboard</div>
+      <span class="sidebar-link active" onclick="showAdminTab('overview',this)"><i class="fas fa-tachometer-alt"></i> Overview</span>
+      <div class="sidebar-section-label">Management</div>
+      <span class="sidebar-link" onclick="showAdminTab('students',this)"><i class="fas fa-user-graduate"></i> Manage Students <span class="sidebar-badge" id="adminStudentBadge">3</span></span>
+      <span class="sidebar-link" onclick="showAdminTab('internships',this)"><i class="fas fa-briefcase"></i> Manage Internships <span class="sidebar-badge" id="adminInternBadge">12</span></span>
+      <span class="sidebar-link" onclick="showAdminTab('applications',this)"><i class="fas fa-file-alt"></i> Applications <span class="sidebar-badge" id="adminAppBadge">6</span></span>
+      <span class="sidebar-link" onclick="showAdminTab('analytics',this)"><i class="fas fa-chart-bar"></i> Analytics</span>
+      <div class="sidebar-section-label" style="margin-top:20px">Account</div>
+      <span class="sidebar-link" onclick="goTo('home')"><i class="fas fa-home"></i> View Site</span>
+      <span class="sidebar-link" onclick="doLogout()" style="color:#ef4444!important"><i class="fas fa-sign-out-alt"></i> Logout</span>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar"><i class="fas fa-shield-alt"></i></div><div><div class="sidebar-user-name">Admin</div><div class="sidebar-user-role">Administrator</div></div></div>
+  </aside>
+  <div class="sidebar-overlay" id="adminSidebarOverlay" onclick="closeAdminSidebar()"></div>
+  <main class="dashboard-content">
+    <div class="dash-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" onclick="toggleAdminSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="dash-greeting"><h4>Admin Dashboard 🛡️</h4><p id="adminDate"></p></div>
+      </div>
+      <span class="btn btn-primary rounded-pill btn-sm" onclick="showAdminTab('internships',null);document.getElementById('addInternPanel').style.display='block'"><i class="fas fa-plus me-1"></i>Add Internship</span>
+    </div>
+    <div id="adminFlash"></div>
+
+    <!-- OVERVIEW TAB -->
+    <div class="admin-tab" id="atab-overview">
+      <div class="row g-4 mb-4" id="adminKpiCards"></div>
+      <div class="row g-4 mb-4">
+        <div class="col-lg-7"><div class="dash-panel h-100"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-chart-bar me-2 text-primary"></i>Applications by Company</div></div><div class="chart-container"><canvas id="adminBarChart"></canvas></div></div></div>
+        <div class="col-lg-5"><div class="dash-panel h-100"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-chart-pie me-2 text-primary"></i>Status Breakdown</div></div><div class="chart-container"><canvas id="adminDonutChart"></canvas></div></div></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6"><div class="dash-panel"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-users me-2 text-primary"></i>Recent Students</div><span class="btn btn-sm btn-outline-primary rounded-pill" onclick="showAdminTab('students',null)">View All</span></div><div id="adminRecentStudents"></div></div></div>
+        <div class="col-lg-6"><div class="dash-panel"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-file-alt me-2 text-primary"></i>Recent Applications</div><span class="btn btn-sm btn-outline-primary rounded-pill" onclick="showAdminTab('applications',null)">View All</span></div><div id="adminRecentApps"></div></div></div>
+      </div>
+    </div>
+
+    <!-- STUDENTS TAB -->
+    <div class="admin-tab d-none" id="atab-students">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-user-graduate me-2 text-primary"></i>Registered Students</div><input type="text" class="form-control form-control-sm" id="studentSearch" placeholder="Search students…" style="max-width:220px;border-radius:20px" oninput="renderStudentTable()"></div>
+        <div style="overflow-x:auto"><table class="table" id="adminStudentTable"><thead><tr><th>#</th><th>Name</th><th>Reg. No.</th><th>Department</th><th>Email</th><th>CGPA</th><th>Apps</th><th>Actions</th></tr></thead><tbody id="adminStudentBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- INTERNSHIPS TAB -->
+    <div class="admin-tab d-none" id="atab-internships">
+      <div class="dash-panel mb-4" id="addInternPanel" style="display:none">
+        <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-plus-circle me-2 text-primary"></i>Add New Internship</div><button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="this.closest('#addInternPanel').style.display='none'">Close</button></div>
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-4"><label class="form-label">Company Name *</label><input type="text" class="form-control" id="newCompany" placeholder="e.g. Google"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label">Role *</label><input type="text" class="form-control" id="newRole" placeholder="e.g. Software Engineer Intern"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label">Duration</label><select class="form-control filter-select" id="newDuration" style="height:47px"><option>3 Months</option><option>4 Months</option><option>6 Months</option><option>1 Month</option><option>12 Months</option></select></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label">Stipend *</label><input type="text" class="form-control" id="newStipend" placeholder="e.g. ₹25,000/month"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label">Location</label><select class="form-control filter-select" id="newLocation" style="height:47px"><option>Remote</option><option>Bangalore</option><option>Hyderabad</option><option>Mumbai</option><option>Chennai</option><option>Delhi</option><option>Pune</option></select></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label">Openings</label><input type="number" class="form-control" id="newOpenings" value="1" min="1"></div>
+          <div class="col-12"><label class="form-label">Required Skills</label><input type="text" class="form-control" id="newSkills" placeholder="Python, JavaScript, React"></div>
+          <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" id="newDesc" rows="2" placeholder="Describe the role…"></textarea></div>
+          <div class="col-12"><button class="btn btn-primary rounded-pill px-4" onclick="addInternship()"><i class="fas fa-plus me-2"></i>Add Internship</button></div>
+        </div>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-briefcase me-2 text-primary"></i>All Internships</div></div>
+        <div style="overflow-x:auto"><table class="table"><thead><tr><th>#</th><th>Company</th><th>Role</th><th>Duration</th><th>Stipend</th><th>Location</th><th>Openings</th><th>Actions</th></tr></thead><tbody id="adminInternBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- APPLICATIONS TAB -->
+    <div class="admin-tab d-none" id="atab-applications">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-file-alt me-2 text-primary"></i>All Applications</div><input type="text" class="form-control form-control-sm" id="appSearch" placeholder="Search…" style="max-width:220px;border-radius:20px" oninput="renderAppTable()"></div>
+        <div class="d-flex gap-2 mb-3 flex-wrap" id="adminAppFilterBtns"></div>
+        <div style="overflow-x:auto"><table class="table" id="adminAppTable"><thead><tr><th>#</th><th>Student</th><th>Reg. No.</th><th>Company</th><th>Role</th><th>Applied</th><th>Status</th><th>Update</th></tr></thead><tbody id="adminAppBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div class="admin-tab d-none" id="atab-analytics">
+      <div class="row g-4 mb-4" id="analyticsCards"></div>
+      <div class="row g-4">
+        <div class="col-lg-7"><div class="dash-panel"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-chart-bar me-2 text-primary"></i>Applications per Company</div></div><div class="chart-container" style="height:300px"><canvas id="analyticsBarChart"></canvas></div></div></div>
+        <div class="col-lg-5"><div class="dash-panel"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-chart-pie me-2 text-primary"></i>Application Status</div></div><div class="chart-container" style="height:300px"><canvas id="analyticsDonutChart"></canvas></div></div></div>
+        <div class="col-12"><div class="dash-panel"><div class="dash-panel-header"><div class="dash-panel-title"><i class="fas fa-building me-2 text-primary"></i>Students by Department</div></div><div id="deptTable"></div></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- Edit Internship Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-hdr"><h5 style="font-weight:700;margin:0"><i class="fas fa-edit me-2 text-primary"></i>Edit Internship</h5><button onclick="closeEditModal()" style="background:none;border:none;font-size:1.3rem;cursor:pointer">&times;</button></div>
+    <div class="modal-bdy">
+      <div class="row g-3">
+        <div class="col-sm-6"><label class="form-label">Company</label><input type="text" class="form-control" id="editCompany"></div>
+        <div class="col-sm-6"><label class="form-label">Role</label><input type="text" class="form-control" id="editRole"></div>
+        <div class="col-sm-6"><label class="form-label">Duration</label><select class="form-control filter-select" id="editDuration" style="height:47px"><option>3 Months</option><option>4 Months</option><option>6 Months</option><option>1 Month</option><option>12 Months</option></select></div>
+        <div class="col-sm-6"><label class="form-label">Stipend</label><input type="text" class="form-control" id="editStipend"></div>
+        <div class="col-sm-6"><label class="form-label">Location</label><select class="form-control filter-select" id="editLocation" style="height:47px"><option>Remote</option><option>Bangalore</option><option>Hyderabad</option><option>Mumbai</option><option>Chennai</option><option>Delhi</option><option>Pune</option></select></div>
+        <div class="col-sm-6"><label class="form-label">Openings</label><input type="number" class="form-control" id="editOpenings" min="1"></div>
+        <div class="col-12"><label class="form-label">Skills</label><input type="text" class="form-control" id="editSkillsField"></div>
+        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" id="editDescField" rows="3"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><button class="btn btn-outline-secondary rounded-pill" onclick="closeEditModal()">Cancel</button><button class="btn btn-primary rounded-pill px-4" onclick="saveEditInternship()"><i class="fas fa-save me-2"></i>Save Changes</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ═══════════════════════════════════════════════
+//  DATA STORE (localStorage-backed)
+// ═══════════════════════════════════════════════
+const GRAD = {google:'linear-gradient(135deg,#4285F4,#34A853)',microsoft:'linear-gradient(135deg,#00A4EF,#7FBA00)',amazon:'linear-gradient(135deg,#FF9900,#232F3E)',infosys:'linear-gradient(135deg,#007CC2,#003087)',tcs:'linear-gradient(135deg,#1a56db,#0ea5e9)',wipro:'linear-gradient(135deg,#4e46e5,#6366f1)',accenture:'linear-gradient(135deg,#A100FF,#7B2FF7)',flipkart:'linear-gradient(135deg,#F74040,#FF7B54)',ibm:'linear-gradient(135deg,#1F70C1,#052FAD)',zomato:'linear-gradient(135deg,#E23744,#CB202D)',hcl:'linear-gradient(135deg,#00BCF2,#0078D7)',swiggy:'linear-gradient(135deg,#FC8019,#E37400)'};
+function getGrad(n){const k=Object.keys(GRAD).find(k=>n.toLowerCase().includes(k));return k?GRAD[k]:'linear-gradient(135deg,#1a56db,#0ea5e9)';}
+
+const DEFAULT_INTERNSHIPS=[
+  {id:1,company:'Google',role:'Software Engineer Intern',duration:'3 Months',stipend:'₹50,000/month',skills:'Python, JavaScript, Data Structures',description:'Join Google\'s world-class engineering team and work on cutting-edge products.',location:'Bangalore',openings:5},
+  {id:2,company:'Microsoft',role:'Cloud Developer Intern',duration:'6 Months',stipend:'₹45,000/month',skills:'Azure, C#, .NET, SQL',description:'Be part of the Azure cloud team at Microsoft.',location:'Hyderabad',openings:3},
+  {id:3,company:'Amazon',role:'Data Analyst Intern',duration:'3 Months',stipend:'₹40,000/month',skills:'SQL, Python, Excel, Tableau',description:'Work with Amazon supply chain data analytics team.',location:'Remote',openings:4},
+  {id:4,company:'Infosys',role:'Java Developer Intern',duration:'6 Months',stipend:'₹20,000/month',skills:'Java, Spring Boot, MySQL, REST API',description:'Gain hands-on Java development experience at one of India\'s leading IT companies.',location:'Chennai',openings:10},
+  {id:5,company:'TCS',role:'Frontend Developer Intern',duration:'3 Months',stipend:'₹18,000/month',skills:'HTML, CSS, JavaScript, React',description:'Develop modern web interfaces for TCS clients.',location:'Mumbai',openings:8},
+  {id:6,company:'Wipro',role:'Machine Learning Intern',duration:'6 Months',stipend:'₹30,000/month',skills:'Python, TensorFlow, Scikit-learn, ML',description:'Research and develop machine learning models for Wipro AI Labs.',location:'Bangalore',openings:2},
+  {id:7,company:'Accenture',role:'Business Analyst Intern',duration:'3 Months',stipend:'₹25,000/month',skills:'MS Excel, PowerPoint, SQL, Tableau',description:'Join Accenture consulting team and assist senior consultants.',location:'Delhi',openings:6},
+  {id:8,company:'Flipkart',role:'Android Developer Intern',duration:'4 Months',stipend:'₹35,000/month',skills:'Kotlin, Android SDK, Firebase, REST API',description:'Build next-generation Android features for the Flipkart app.',location:'Bangalore',openings:3},
+  {id:9,company:'IBM',role:'Cybersecurity Intern',duration:'6 Months',stipend:'₹28,000/month',skills:'Network Security, Linux, Python, SIEM',description:'Join IBM Security team to identify vulnerabilities.',location:'Pune',openings:4},
+  {id:10,company:'Zomato',role:'UI/UX Design Intern',duration:'3 Months',stipend:'₹22,000/month',skills:'Figma, Adobe XD, Photoshop, CSS',description:'Design intuitive user experiences for millions of Zomato users.',location:'Gurugram',openings:5},
+  {id:11,company:'HCL',role:'DevOps Intern',duration:'6 Months',stipend:'₹24,000/month',skills:'Docker, Kubernetes, Jenkins, Linux',description:'Work on CI/CD pipelines and cloud infrastructure automation.',location:'Noida',openings:7},
+  {id:12,company:'Swiggy',role:'Backend Developer Intern',duration:'4 Months',stipend:'₹38,000/month',skills:'Node.js, MongoDB, Redis, REST API',description:'Build scalable backend systems that power food delivery for millions.',location:'Bangalore',openings:3}
+];
+const DEFAULT_STUDENTS=[
+  {id:1,name:'Arjun Sharma',register_no:'CS2021001',department:'Computer Science',email:'arjun@student.com',password:'password',skills:'Python, JavaScript, React, MySQL',phone:'9876543210',cgpa:'8.5'},
+  {id:2,name:'Priya Patel',register_no:'IT2021002',department:'Information Technology',email:'priya@student.com',password:'password',skills:'Java, Spring Boot, HTML, CSS',phone:'9876543211',cgpa:'9.0'},
+  {id:3,name:'Rahul Verma',register_no:'EC2021003',department:'Electronics',email:'rahul@student.com',password:'password',skills:'C, C++, Embedded Systems',phone:'9876543212',cgpa:'7.8'}
+];
+const DEFAULT_APPLICATIONS=[
+  {id:1,student_id:1,internship_id:1,status:'Under Review',applied_at:'2025-05-01'},
+  {id:2,student_id:1,internship_id:3,status:'Selected',applied_at:'2025-05-05'},
+  {id:3,student_id:1,internship_id:5,status:'Applied',applied_at:'2025-05-10'},
+  {id:4,student_id:2,internship_id:2,status:'Rejected',applied_at:'2025-05-02'},
+  {id:5,student_id:2,internship_id:4,status:'Applied',applied_at:'2025-05-08'},
+  {id:6,student_id:3,internship_id:6,status:'Under Review',applied_at:'2025-05-12'}
+];
+
+function getData(key,def){const d=localStorage.getItem(key);return d?JSON.parse(d):def;}
+function setData(key,val){localStorage.setItem(key,JSON.stringify(val));}
+function initData(){if(!localStorage.getItem('internships'))setData('internships',DEFAULT_INTERNSHIPS);if(!localStorage.getItem('students'))setData('students',DEFAULT_STUDENTS);if(!localStorage.getItem('applications'))setData('applications',DEFAULT_APPLICATIONS);}
+initData();
+
+// ═══════════════════════════════════════════════
+//  SESSION
+// ═══════════════════════════════════════════════
+let currentUser=null,currentAdmin=null,currentPage='home';
+function getSession(){currentUser=JSON.parse(localStorage.getItem('currentUser')||'null');currentAdmin=JSON.parse(localStorage.getItem('currentAdmin')||'null');}
+function setUser(u){localStorage.setItem('currentUser',JSON.stringify(u));currentUser=u;}
+function setAdmin(a){localStorage.setItem('currentAdmin',JSON.stringify(a));currentAdmin=a;}
+function clearSession(){localStorage.removeItem('currentUser');localStorage.removeItem('currentAdmin');currentUser=null;currentAdmin=null;}
+
+// ═══════════════════════════════════════════════
+//  ROUTING
+// ═══════════════════════════════════════════════
+const PUBLIC=['home','login','internships','admin-login'];
+function goTo(page){
+  getSession();
+  if(page==='student-dashboard'&&!currentUser){goTo('login');return;}
+  if(page==='admin-dashboard'&&!currentAdmin){goTo('admin-login');return;}
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el)el.classList.add('active');
+  currentPage=page;
+  const nav=document.getElementById('mainNavbar');
+  nav.style.display=(page==='login'||page==='admin-login')?'none':'block';
+  updateNavAuth();
+  window.scrollTo(0,0);
+  if(page==='home')renderCompanies();
+  if(page==='internships')renderInternships();
+  if(page==='student-dashboard')initStudentDashboard();
+  if(page==='admin-dashboard')initAdminDashboard();
+}
+
+function updateNavAuth(){
+  getSession();
+  const c=document.getElementById('navAuthBtns');
+  if(!c)return;
+  if(currentUser){
+    c.innerHTML=`<span class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="goTo('student-dashboard')"><i class="fas fa-user-circle me-1"></i>Dashboard</span><span class="btn btn-primary btn-sm rounded-pill px-3" onclick="doLogout()"><i class="fas fa-sign-out-alt me-1"></i>Logout</span>`;
+  }else if(currentAdmin){
+    c.innerHTML=`<span class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="goTo('admin-dashboard')"><i class="fas fa-cog me-1"></i>Admin Panel</span><span class="btn btn-primary btn-sm rounded-pill px-3" onclick="doLogout()"><i class="fas fa-sign-out-alt me-1"></i>Logout</span>`;
+  }else{
+    c.innerHTML=`<span class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="goTo('login')"><i class="fas fa-sign-in-alt me-1"></i>Login</span><span class="btn btn-primary btn-sm rounded-pill px-3" onclick="goTo('login')"><i class="fas fa-user-plus me-1"></i>Register</span>`;
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════
+function togglePwd(id,btn){const i=document.getElementById(id),ic=btn.querySelector('i');if(i.type==='password'){i.type='text';ic.className='fas fa-eye-slash';}else{i.type='password';ic.className='fas fa-eye';}}
+function switchAuthTab(t){document.querySelectorAll('.auth-tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.auth-form-panel').forEach(f=>f.classList.remove('active'));document.getElementById(t+'Form').classList.add('active');document.getElementById(t+'TabBtn').classList.add('active');}
+function showAlert(id,type,msg){document.getElementById(id).innerHTML=`<div class="alert flash-alert alert-${type} mb-3"><i class="fas fa-${type==='success'?'check-circle':'exclamation-circle'}"></i> ${msg}</div>`;}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pwd=document.getElementById('loginPassword').value;
+  if(!email||!pwd){showAlert('loginAlert','danger','Please enter email and password.');return;}
+  const students=getData('students',DEFAULT_STUDENTS);
+  const user=students.find(s=>s.email===email&&s.password===pwd);
+  if(user){setUser(user);goTo('student-dashboard');}
+  else showAlert('loginAlert','danger','Invalid email or password. Try: arjun@student.com / password');
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const regno=document.getElementById('regRegno').value.trim();
+  const dept=document.getElementById('regDept').value;
+  const email=document.getElementById('regEmail').value.trim();
+  const pwd=document.getElementById('regPwd').value;
+  const pwd2=document.getElementById('regPwd2').value;
+  const phone=document.getElementById('regPhone').value.trim();
+  const skills=document.getElementById('regSkills').value.trim();
+  if(!name||!regno||!dept||!email||!pwd){showAlert('registerAlert','danger','Please fill all required fields.');return;}
+  if(pwd.length<6){showAlert('registerAlert','danger','Password must be at least 6 characters.');return;}
+  if(pwd!==pwd2){showAlert('registerAlert','danger','Passwords do not match.');return;}
+  const students=getData('students',DEFAULT_STUDENTS);
+  if(students.find(s=>s.email===email||s.register_no===regno)){showAlert('registerAlert','danger','Email or Register No. already exists.');return;}
+  const newId=Math.max(...students.map(s=>s.id))+1;
+  const newUser={id:newId,name,register_no:regno,department:dept,email,password:pwd,skills,phone,cgpa:''};
+  students.push(newUser);setData('students',students);
+  showAlert('registerAlert','success','Registration successful! You can now login.');
+  setTimeout(()=>switchAuthTab('login'),1500);
+}
+
+function doAdminLogin(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const pwd=document.getElementById('adminPassword').value;
+  if(email==='admin@internportal.com'&&pwd==='password'){setAdmin({id:1,username:'admin',email});goTo('admin-dashboard');}
+  else showAlert('adminLoginAlert','danger','Invalid credentials. Use: admin@internportal.com / password');
+}
+
+function doLogout(){clearSession();goTo('home');}
+
+// ═══════════════════════════════════════════════
+//  HOME PAGE
+// ═══════════════════════════════════════════════
+function renderCompanies(){
+  const companies=[
+    {name:'Google',roles:'Engineering, Data, Design',count:5,grad:GRAD.google,letter:'G'},
+    {name:'Microsoft',roles:'Cloud, AI, Development',count:3,grad:GRAD.microsoft,letter:'M'},
+    {name:'Amazon',roles:'Data, Logistics, Marketing',count:4,grad:GRAD.amazon,letter:'A'},
+    {name:'Infosys',roles:'Java, Testing, SAP',count:10,grad:GRAD.infosys,letter:'I'},
+    {name:'TCS',roles:'Frontend, Backend, Mobile',count:8,grad:GRAD.tcs,letter:'T'},
+    {name:'Wipro',roles:'ML, AI, Infrastructure',count:2,grad:GRAD.wipro,letter:'W'},
+    {name:'Flipkart',roles:'Android, Backend, Design',count:3,grad:GRAD.flipkart,letter:'F'},
+    {name:'IBM',roles:'Security, Cloud, Data',count:4,grad:GRAD.ibm,letter:'IBM'}
+  ];
+  const g=document.getElementById('companiesGrid');if(!g)return;
+  g.innerHTML=companies.map(c=>`<div class="col-lg-3 col-sm-6"><div class="company-card" onclick="goTo('internships')"><div class="company-logo-wrapper" style="background:${c.grad}">${c.letter}</div><div class="company-name">${c.name}</div><div class="company-roles">${c.roles}</div><div class="company-count">${c.count} Openings</div></div></div>`).join('');
+}
+function heroSearchGo(){const q=document.getElementById('heroSearch').value.trim();if(q){localStorage.setItem('heroQ',q);}goTo('internships');}
+
+// ═══════════════════════════════════════════════
+//  INTERNSHIP LISTINGS
+// ═══════════════════════════════════════════════
+function renderInternships(){
+  getSession();
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const applications=getData('applications',DEFAULT_APPLICATIONS);
+  const appliedIds=currentUser?applications.filter(a=>a.student_id===currentUser.id).map(a=>a.internship_id):[];
+  const q=(document.getElementById('internshipSearch')||{}).value?.toLowerCase()||localStorage.getItem('heroQ')||'';
+  const loc=(document.getElementById('filterLocation')||{}).value||'';
+  const dur=(document.getElementById('filterDuration')||{}).value||'';
+  localStorage.removeItem('heroQ');
+  if(document.getElementById('internshipSearch'))document.getElementById('internshipSearch').value=q;
+
+  let filtered=internships.filter(i=>{
+    const text=(i.company+i.role+i.skills).toLowerCase();
+    return(!q||text.includes(q))&&(!loc||i.location===loc)&&(!dur||i.duration===dur);
+  });
+
+  const el=document.getElementById('internshipCount');if(el)el.textContent=filtered.length;
+  const sl=document.getElementById('showingLabel');if(sl)sl.textContent=`Showing ${filtered.length} internship${filtered.length!==1?'s':''}`;
+  const rl=document.getElementById('searchResultLabel');if(rl)rl.textContent=q?`Results for "${q}"`:loc?`Internships in ${loc}`:dur?`${dur} Internships`:'All Internships';
+  const nd=document.getElementById('noResultsDiv');if(nd)nd.style.display=filtered.length?'none':'block';
+  const dash=document.getElementById('listingsDashBtn');if(dash)dash.innerHTML=currentUser?`<span class="btn btn-outline-primary btn-sm rounded-pill" onclick="goTo('student-dashboard')"><i class="fas fa-tachometer-alt me-1"></i>My Dashboard</span>`:`<span class="btn btn-primary btn-sm rounded-pill" onclick="goTo('login')"><i class="fas fa-sign-in-alt me-1"></i>Login to Apply</span>`;
+
+  const grid=document.getElementById('internshipGrid');if(!grid)return;
+  grid.innerHTML=filtered.map(i=>{
+    const grad=getGrad(i.company);
+    const applied=appliedIds.includes(i.id);
+    const skills=i.skills.split(',').slice(0,4).map(s=>`<span class="skill-tag">${s.trim()}</span>`).join('');
+    const btn=applied?`<button class="btn btn-outline-success w-100 rounded-pill" disabled><i class="fas fa-check-circle me-2"></i>Already Applied</button>`:
+      currentUser?`<button class="btn btn-primary w-100 rounded-pill" onclick="applyNow(${i.id})"><i class="fas fa-paper-plane me-2"></i>Apply Now</button>`:
+      `<span class="btn btn-outline-primary w-100 rounded-pill" onclick="goTo('login')"><i class="fas fa-sign-in-alt me-2"></i>Login to Apply</span>`;
+    const appliedBadge=applied?`<span class="status-badge status-applied ms-auto"><i class="fas fa-check"></i> Applied</span>`:'';
+    return`<div class="col-lg-4 col-md-6"><div class="internship-card h-100"><div class="company-header"><div class="company-logo" style="background:${grad}">${i.company[0]}</div><div><div class="internship-role">${i.role}</div><div class="internship-company"><i class="fas fa-building me-1 text-muted" style="font-size:.78rem"></i>${i.company}</div></div>${appliedBadge}</div><div class="internship-meta"><span class="meta-chip"><i class="fas fa-clock"></i>${i.duration}</span><span class="meta-chip"><i class="fas fa-rupee-sign"></i>${i.stipend}</span><span class="meta-chip"><i class="fas fa-map-marker-alt"></i>${i.location}</span><span class="meta-chip"><i class="fas fa-users"></i>${i.openings} Openings</span></div><p style="font-size:.88rem;color:var(--text-secondary);margin-bottom:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-shrink:0">${i.description||''}</p><div class="skills-tags">${skills}</div><div class="mt-auto pt-2">${btn}</div></div></div>`;
+  }).join('');
+}
+
+function applyNow(id){
+  getSession();
+  if(!currentUser){goTo('login');return;}
+  const apps=getData('applications',DEFAULT_APPLICATIONS);
+  if(apps.find(a=>a.student_id===currentUser.id&&a.internship_id===id)){showToast('You already applied for this internship!','warning');return;}
+  const newId=Math.max(...apps.map(a=>a.id))+1;
+  apps.push({id:newId,student_id:currentUser.id,internship_id:id,status:'Applied',applied_at:new Date().toISOString().split('T')[0]});
+  setData('applications',apps);
+  showToast('Application submitted successfully! 🎉','success');
+  renderInternships();
+}
+
+function clearFilters(){document.getElementById('internshipSearch').value='';document.getElementById('filterLocation').value='';document.getElementById('filterDuration').value='';renderInternships();}
+
+// ═══════════════════════════════════════════════
+//  STUDENT DASHBOARD
+// ═══════════════════════════════════════════════
+let studentChart=null;
+function initStudentDashboard(){
+  getSession();if(!currentUser)return;
+  const student=getData('students',DEFAULT_STUDENTS).find(s=>s.id===currentUser.id)||currentUser;
+  const apps=getData('applications',DEFAULT_APPLICATIONS).filter(a=>a.student_id===student.id);
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const initials=student.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const today=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('dashGreeting').textContent=`Hello, ${student.name.split(' ')[0]}! 👋`;
+  document.getElementById('dashDate').textContent=`${today} • Student Dashboard`;
+  document.getElementById('sidebarInitials').textContent=initials;
+  document.getElementById('sidebarName').textContent=student.name;
+  document.getElementById('sidebarDept').textContent=student.department;
+  document.getElementById('appCountBadge').textContent=apps.length;
+  const counts={Applied:0,'Under Review':0,Selected:0,Rejected:0};
+  apps.forEach(a=>{if(counts[a.status]!==undefined)counts[a.status]++;});
+  // Stat cards
+  const statEl=document.getElementById('dashStatCards');
+  const stats=[{label:'Total Applications',value:apps.length,icon:'fas fa-file-alt',color:'bg-blue-soft'},{label:'Under Review',value:counts['Under Review'],icon:'fas fa-search',color:'bg-blue-soft'},{label:'Selected',value:counts['Selected'],icon:'fas fa-check-circle',color:'bg-green-soft'},{label:'Rejected',value:counts['Rejected'],icon:'fas fa-times-circle',color:'bg-red-soft'}];
+  statEl.innerHTML=stats.map(s=>`<div class="col-lg-3 col-sm-6"><div class="stat-card"><div class="stat-card-icon ${s.color}"><i class="${s.icon}"></i></div><div class="stat-card-number">${s.value}</div><div class="stat-card-label">${s.label}</div></div></div>`).join('');
+  // Profile card
+  const pc=`<div class="profile-avatar">${initials}</div><div style="font-size:1.4rem;font-weight:800;margin-bottom:4px">${student.name}</div><div style="font-size:.9rem;opacity:.75;margin-bottom:16px">${student.department}</div><div style="display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;opacity:.85"><span><i class="fas fa-id-card me-1"></i>${student.register_no}</span><span><i class="fas fa-envelope me-1"></i>${student.email}</span>${student.phone?`<span><i class="fas fa-phone me-1"></i>${student.phone}</span>`:''}</div>`;
+  document.getElementById('dashProfileCard').innerHTML=pc;
+  document.getElementById('dashProfileCard2').innerHTML=pc;
+  // Skills
+  document.getElementById('dashSkillTags').innerHTML=(student.skills||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="skill-tag">${s}</span>`).join('');
+  // Chart
+  if(studentChart)studentChart.destroy();
+  const ctx=document.getElementById('studentAppChart');
+  if(ctx&&apps.length>0){
+    studentChart=new Chart(ctx,{type:'doughnut',data:{labels:Object.keys(counts),datasets:[{data:Object.values(counts),backgroundColor:['#f59e0b','#3b82f6','#10b981','#ef4444'],borderWidth:3,borderColor:'#fff',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'bottom',labels:{padding:16,font:{family:'Inter',size:13,weight:'600'}}}}}});
+  }
+  // Recent apps
+  const rl=document.getElementById('recentAppsList');
+  const recent=apps.slice(0,4).map(a=>{const i=internships.find(x=>x.id===a.internship_id)||{company:'',role:'',location:''};return`<div class="application-row"><div class="d-flex align-items-center gap-3"><div style="width:44px;height:44px;background:${getGrad(i.company)};border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0">${(i.company||'?')[0]}</div><div><div style="font-weight:700;font-size:.92rem">${i.role}</div><div style="font-size:.82rem;color:var(--text-muted)">${i.company} · ${i.location}</div></div></div><div class="text-end">${statusBadge(a.status)}<div style="font-size:.75rem;color:var(--text-muted);margin-top:4px">${a.applied_at}</div></div></div>`;}).join('');
+  rl.innerHTML=apps.length?recent:`<div class="text-center py-4" style="color:var(--text-muted)"><i class="fas fa-folder-open" style="font-size:2rem;display:block;margin-bottom:10px;opacity:.3"></i>No applications yet. <span style="color:var(--primary);cursor:pointer" onclick="goTo('internships')">Start exploring!</span></div>`;
+  // Profile form
+  document.getElementById('editName').value=student.name;
+  document.getElementById('editRegno').value=student.register_no;
+  document.getElementById('editDept').value=student.department;
+  document.getElementById('editPhone').value=student.phone||'';
+  document.getElementById('editCgpa').value=student.cgpa||'';
+  document.getElementById('editEmail').value=student.email;
+  document.getElementById('editSkills').value=student.skills||'';
+  // Applications table
+  renderStudentAppTable(apps,internships);
+  // Notifications
+  renderNotifications(apps,internships);
+  // Resume
+  renderResumePanel(student);
+}
+
+function renderStudentAppTable(apps,internships){
+  const body=document.getElementById('appTableBody');if(!body)return;
+  const counts={Applied:0,'Under Review':0,Selected:0,Rejected:0};
+  apps.forEach(a=>{if(counts[a.status]!==undefined)counts[a.status]++;});
+  // Filter buttons
+  const fb=document.getElementById('appFilterBtns');
+  if(fb){fb.innerHTML=`<button class="btn btn-sm btn-primary rounded-pill" data-f="all" onclick="filterStudentApps('all',this)">All (${apps.length})</button>`+Object.entries(counts).filter(([,c])=>c>0).map(([s,c])=>`<button class="btn btn-sm btn-outline-secondary rounded-pill" data-f="${s}" onclick="filterStudentApps('${s}',this)">${s} (${c})</button>`).join('');}
+  body.innerHTML=apps.map((a,i)=>{const intern=internships.find(x=>x.id===a.internship_id)||{company:'',role:'',location:'',stipend:''};return`<tr class="app-row" data-status="${a.status}"><td>${i+1}</td><td><div class="d-flex align-items-center gap-2"><div style="width:36px;height:36px;background:${getGrad(intern.company)};border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;flex-shrink:0">${(intern.company||'?')[0]}</div><span style="font-weight:600">${intern.company}</span></div></td><td>${intern.role}</td><td><i class="fas fa-map-marker-alt text-muted me-1"></i>${intern.location}</td><td style="font-weight:600;color:var(--success)">${intern.stipend}</td><td>${a.applied_at}</td><td>${statusBadge(a.status)}</td></tr>`;}).join('');
+}
+
+window.filterStudentApps=function(f,btn){document.querySelectorAll('.app-row').forEach(r=>{r.style.display=(f==='all'||r.dataset.status===f)?'':'none';});document.querySelectorAll('#appFilterBtns button').forEach(b=>{b.className='btn btn-sm btn-outline-secondary rounded-pill';});if(btn){btn.className='btn btn-sm btn-primary rounded-pill';}}
+
+function renderNotifications(apps,internships){
+  const map={Applied:{icon:'paper-plane',bg:'bg-blue-soft',msg:'Your application was submitted successfully.'},　'Under Review':{icon:'search',bg:'bg-yellow-soft',msg:'Your application is being reviewed.'},Selected:{icon:'trophy',bg:'bg-green-soft',msg:'Congratulations! You have been selected!'},Rejected:{icon:'times',bg:'bg-red-soft',msg:'Your application was not shortlisted this time.'}};
+  const el=document.getElementById('notifList');if(!el)return;
+  el.innerHTML=apps.length?apps.map(a=>{const i=internships.find(x=>x.id===a.internship_id)||{company:'',role:''};const n=map[a.status]||map.Applied;return`<div class="notif-item"><div class="notif-icon ${n.bg}"><i class="fas fa-${n.icon}"></i></div><div><div style="font-weight:600;font-size:.9rem;margin-bottom:2px">${i.role} @ ${i.company}</div><div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:4px">${n.msg}</div><div style="font-size:.78rem;color:var(--text-muted)"><i class="fas fa-clock me-1"></i>${a.applied_at}</div></div><div class="ms-auto">${statusBadge(a.status)}</div></div>`;}).join(''):
+  `<div class="text-center py-5" style="color:var(--text-muted)"><i class="fas fa-bell-slash" style="font-size:2.5rem;display:block;margin-bottom:12px;opacity:.3"></i>No notifications yet.</div>`;
+}
+
+function renderResumePanel(student){
+  const el=document.getElementById('currentResumePanel');if(!el)return;
+  if(student.resume){el.innerHTML=`<div style="background:var(--bg-body);border-radius:var(--radius-md);padding:20px;text-align:center"><i class="fas fa-file-pdf" style="font-size:3rem;color:#ef4444;margin-bottom:12px;display:block"></i><div style="font-weight:700">${student.resume}</div><div style="font-size:.82rem;color:var(--text-muted);margin:6px 0 16px">Resume on file</div></div>`;}
+  else el.innerHTML=`<div class="text-center py-4" style="color:var(--text-muted)"><i class="fas fa-file" style="font-size:2.5rem;display:block;margin-bottom:12px;opacity:.3"></i>No resume uploaded yet.</div>`;
+}
+
+window.handleResumeUpload=function(input){
+  if(!input.files.length)return;
+  const f=input.files[0];
+  document.getElementById('uploadedFileName').textContent='✓ '+f.name;
+  getSession();
+  const students=getData('students',DEFAULT_STUDENTS);
+  const idx=students.findIndex(s=>s.id===currentUser.id);
+  if(idx>=0){students[idx].resume=f.name;setData('students',students);setUser(students[idx]);}
+  showToast('Resume uploaded: '+f.name,'success');
+  renderResumePanel(students[idx]);
+}
+
+function saveProfile(){
+  getSession();
+  const students=getData('students',DEFAULT_STUDENTS);
+  const idx=students.findIndex(s=>s.id===currentUser.id);
+  if(idx<0)return;
+  students[idx].name=document.getElementById('editName').value.trim()||students[idx].name;
+  students[idx].department=document.getElementById('editDept').value;
+  students[idx].phone=document.getElementById('editPhone').value.trim();
+  students[idx].cgpa=document.getElementById('editCgpa').value.trim();
+  students[idx].skills=document.getElementById('editSkills').value.trim();
+  setData('students',students);setUser(students[idx]);
+  document.getElementById('profileSaveMsg').innerHTML=`<div class="alert flash-alert alert-success"><i class="fas fa-check-circle"></i> Profile saved successfully!</div>`;
+  setTimeout(()=>{document.getElementById('profileSaveMsg').innerHTML='';},3000);
+  initStudentDashboard();
+}
+
+function showDashTab(tab,link){
+  document.querySelectorAll('.dash-tab').forEach(t=>t.classList.add('d-none'));
+  document.getElementById('dtab-'+tab).classList.remove('d-none');
+  document.querySelectorAll('#page-student-dashboard .sidebar-link').forEach(l=>l.classList.remove('active'));
+  if(link)link.classList.add('active');
+  if(tab==='overview')initStudentDashboard();
+}
+
+// ═══════════════════════════════════════════════
+//  ADMIN DASHBOARD
+// ═══════════════════════════════════════════════
+let adminBarChart=null,adminDonutChart=null,analyticsBarChart=null,analyticsDonutChart=null;
+let editingInternId=null;
+
+function initAdminDashboard(){
+  const today=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('adminDate').textContent=today+' · Welcome back, Admin';
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const students=getData('students',DEFAULT_STUDENTS);
+  const apps=getData('applications',DEFAULT_APPLICATIONS);
+  document.getElementById('adminStudentBadge').textContent=students.length;
+  document.getElementById('adminInternBadge').textContent=internships.length;
+  document.getElementById('adminAppBadge').textContent=apps.length;
+  const selected=apps.filter(a=>a.status==='Selected').length;
+  const underReview=apps.filter(a=>a.status==='Under Review').length;
+  const rejected=apps.filter(a=>a.status==='Rejected').length;
+  // KPI
+  document.getElementById('adminKpiCards').innerHTML=[
+    {label:'Total Students',value:students.length,icon:'fas fa-user-graduate',color:'bg-blue-soft'},
+    {label:'Total Internships',value:internships.length,icon:'fas fa-briefcase',color:'bg-purple-soft'},
+    {label:'Total Applications',value:apps.length,icon:'fas fa-file-alt',color:'bg-yellow-soft'},
+    {label:'Selected Students',value:selected,icon:'fas fa-trophy',color:'bg-green-soft'}
+  ].map(k=>`<div class="col-lg-3 col-sm-6"><div class="stat-card"><div class="stat-card-icon ${k.color}"><i class="${k.icon}"></i></div><div class="stat-card-number">${k.value}</div><div class="stat-card-label">${k.label}</div></div></div>`).join('');
+  // Bar chart
+  const companyApps=internships.map(i=>({name:i.company,cnt:apps.filter(a=>a.internship_id===i.id).length})).sort((a,b)=>b.cnt-a.cnt).slice(0,6);
+  if(adminBarChart)adminBarChart.destroy();
+  const bCtx=document.getElementById('adminBarChart');
+  if(bCtx)adminBarChart=new Chart(bCtx,{type:'bar',data:{labels:companyApps.map(c=>c.name),datasets:[{label:'Applications',data:companyApps.map(c=>c.cnt),backgroundColor:'rgba(26,86,219,0.85)',borderRadius:8,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:'Inter',size:11}}},y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{family:'Inter',size:11},stepSize:1}}}}});
+  // Donut chart
+  const dVals=[apps.filter(a=>a.status==='Applied').length,underReview,selected,rejected];
+  if(adminDonutChart)adminDonutChart.destroy();
+  const dCtx=document.getElementById('adminDonutChart');
+  if(dCtx)adminDonutChart=new Chart(dCtx,{type:'doughnut',data:{labels:['Applied','Under Review','Selected','Rejected'],datasets:[{data:dVals,backgroundColor:['#f59e0b','#3b82f6','#10b981','#ef4444'],borderWidth:3,borderColor:'#fff',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{padding:14,font:{family:'Inter',size:12,weight:'600'}}}}}});
+  // Recent students
+  document.getElementById('adminRecentStudents').innerHTML=`<table class="table mb-0"><thead><tr><th>Name</th><th>Dept.</th><th>Apps</th></tr></thead><tbody>${students.slice(0,5).map(s=>`<tr><td><div class="d-flex align-items-center gap-2"><div style="width:32px;height:32px;background:linear-gradient(135deg,#1a56db,#0ea5e9);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.75rem">${s.name[0]}</div><div><div style="font-weight:600;font-size:.88rem">${s.name}</div><div style="font-size:.75rem;color:var(--text-muted)">${s.register_no}</div></div></div></td><td style="font-size:.85rem">${s.department}</td><td><span class="status-badge status-under-review" style="font-size:.75rem">${apps.filter(a=>a.student_id===s.id).length} apps</span></td></tr>`).join('')}</tbody></table>`;
+  // Recent apps
+  const joinedApps=apps.map(a=>{const s=students.find(x=>x.id===a.student_id)||{name:'',register_no:''};const i=internships.find(x=>x.id===a.internship_id)||{company:'',role:''};return{...a,student_name:s.name,company:i.company,role:i.role};});
+  document.getElementById('adminRecentApps').innerHTML=`<table class="table mb-0"><thead><tr><th>Student</th><th>Role</th><th>Status</th></tr></thead><tbody>${joinedApps.slice(0,5).map(a=>`<tr><td style="font-weight:600;font-size:.88rem">${a.student_name}</td><td style="font-size:.85rem">${a.role}</td><td>${statusBadge(a.status)}</td></tr>`).join('')}</tbody></table>`;
+  renderStudentTable();renderInternTable();renderAppTable();renderAnalytics();
+}
+
+function renderStudentTable(){
+  const q=(document.getElementById('studentSearch')||{}).value?.toLowerCase()||'';
+  const students=getData('students',DEFAULT_STUDENTS);
+  const apps=getData('applications',DEFAULT_APPLICATIONS);
+  const filtered=students.filter(s=>!q||(s.name+s.email+s.department+s.register_no).toLowerCase().includes(q));
+  document.getElementById('adminStudentBody').innerHTML=filtered.map((s,i)=>`<tr><td>${i+1}</td><td><div class="d-flex align-items-center gap-2"><div style="width:34px;height:34px;background:linear-gradient(135deg,#1a56db,#0ea5e9);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem">${s.name[0]}</div><span style="font-weight:600;font-size:.88rem">${s.name}</span></div></td><td style="font-size:.85rem">${s.register_no}</td><td style="font-size:.85rem">${s.department}</td><td style="font-size:.82rem;color:var(--text-muted)">${s.email}</td><td>${s.cgpa||'—'}</td><td><span class="status-badge status-under-review" style="font-size:.75rem">${apps.filter(a=>a.student_id===s.id).length}</span></td><td><button class="btn btn-sm btn-outline-danger" style="padding:4px 10px;font-size:.8rem;border-radius:8px" onclick="deleteStudent(${s.id})"><i class="fas fa-trash-alt"></i></button></td></tr>`).join('');
+}
+
+window.deleteStudent=function(id){if(!confirm('Delete this student and all their applications?'))return;let students=getData('students',DEFAULT_STUDENTS);let apps=getData('applications',DEFAULT_APPLICATIONS);students=students.filter(s=>s.id!==id);apps=apps.filter(a=>a.student_id!==id);setData('students',students);setData('applications',apps);showAdminFlash('Student deleted.','success');initAdminDashboard();}
+
+function renderInternTable(){
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const apps=getData('applications',DEFAULT_APPLICATIONS);
+  document.getElementById('adminInternBody').innerHTML=internships.map((i,idx)=>`<tr><td>${idx+1}</td><td style="font-weight:600">${i.company}</td><td style="font-size:.88rem">${i.role}</td><td>${i.duration}</td><td style="color:var(--success);font-weight:600">${i.stipend}</td><td>${i.location}</td><td><span class="status-badge status-under-review" style="font-size:.75rem">${i.openings}</span></td><td class="d-flex gap-1"><button class="btn btn-sm btn-outline-primary" style="padding:5px 10px;font-size:.8rem;border-radius:8px" onclick="openEditModal(${i.id})"><i class="fas fa-edit"></i></button><button class="btn btn-sm btn-outline-danger" style="padding:5px 10px;font-size:.8rem;border-radius:8px" onclick="deleteIntern(${i.id})"><i class="fas fa-trash-alt"></i></button></td></tr>`).join('');
+}
+
+window.addInternship=function(){
+  const company=document.getElementById('newCompany').value.trim();
+  const role=document.getElementById('newRole').value.trim();
+  const stipend=document.getElementById('newStipend').value.trim();
+  if(!company||!role||!stipend){showAdminFlash('Company name, role, and stipend are required.','danger');return;}
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const newId=Math.max(...internships.map(i=>i.id))+1;
+  internships.push({id:newId,company,role,duration:document.getElementById('newDuration').value,stipend,skills:document.getElementById('newSkills').value,description:document.getElementById('newDesc').value,location:document.getElementById('newLocation').value,openings:parseInt(document.getElementById('newOpenings').value)||1});
+  setData('internships',internships);
+  document.getElementById('addInternPanel').style.display='none';
+  showAdminFlash('Internship added successfully!','success');
+  initAdminDashboard();
+}
+
+window.openEditModal=function(id){
+  const i=getData('internships',DEFAULT_INTERNSHIPS).find(x=>x.id===id);if(!i)return;
+  editingInternId=id;
+  document.getElementById('editCompany').value=i.company;
+  document.getElementById('editRole').value=i.role;
+  document.getElementById('editDuration').value=i.duration;
+  document.getElementById('editStipend').value=i.stipend;
+  document.getElementById('editLocation').value=i.location;
+  document.getElementById('editOpenings').value=i.openings;
+  document.getElementById('editSkillsField').value=i.skills;
+  document.getElementById('editDescField').value=i.description||'';
+  document.getElementById('editModal').classList.add('show');
+}
+function closeEditModal(){document.getElementById('editModal').classList.remove('show');editingInternId=null;}
+window.saveEditInternship=function(){
+  if(!editingInternId)return;
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const idx=internships.findIndex(i=>i.id===editingInternId);
+  if(idx<0)return;
+  internships[idx]={...internships[idx],company:document.getElementById('editCompany').value,role:document.getElementById('editRole').value,duration:document.getElementById('editDuration').value,stipend:document.getElementById('editStipend').value,location:document.getElementById('editLocation').value,openings:parseInt(document.getElementById('editOpenings').value)||1,skills:document.getElementById('editSkillsField').value,description:document.getElementById('editDescField').value};
+  setData('internships',internships);closeEditModal();
+  showAdminFlash('Internship updated successfully!','success');initAdminDashboard();
+}
+window.deleteIntern=function(id){if(!confirm('Delete this internship and all its applications?'))return;let internships=getData('internships',DEFAULT_INTERNSHIPS);let apps=getData('applications',DEFAULT_APPLICATIONS);internships=internships.filter(i=>i.id!==id);apps=apps.filter(a=>a.internship_id!==id);setData('internships',internships);setData('applications',apps);showAdminFlash('Internship deleted.','success');initAdminDashboard();}
+
+function renderAppTable(){
+  const q=(document.getElementById('appSearch')||{}).value?.toLowerCase()||'';
+  const sf=localStorage.getItem('adminAppFilter')||'all';
+  const apps=getData('applications',DEFAULT_APPLICATIONS);
+  const students=getData('students',DEFAULT_STUDENTS);
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const joined=apps.map(a=>{const s=students.find(x=>x.id===a.student_id)||{name:'Unknown',register_no:'',email:''};const i=internships.find(x=>x.id===a.internship_id)||{company:'',role:''};return{...a,student_name:s.name,register_no:s.register_no,student_email:s.email,company:i.company,role:i.role};});
+  const statuses=['Applied','Under Review','Selected','Rejected'];
+  const fb=document.getElementById('adminAppFilterBtns');
+  if(fb){fb.innerHTML=`<button class="btn btn-sm btn-primary rounded-pill" onclick="setAdminAppFilter('all',this)">All (${apps.length})</button>`+statuses.map(s=>`<button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="setAdminAppFilter('${s}',this)">${s} (${apps.filter(a=>a.status===s).length})</button>`).join('');}
+  const filtered=joined.filter(a=>(sf==='all'||a.status===sf)&&(!q||(a.student_name+a.company+a.role+a.register_no).toLowerCase().includes(q)));
+  document.getElementById('adminAppBody').innerHTML=filtered.map((a,i)=>`<tr class="app-table-row" data-sf="${a.status}"><td>${i+1}</td><td><div style="font-weight:600;font-size:.88rem">${a.student_name}</div><div style="font-size:.75rem;color:var(--text-muted)">${a.student_email}</div></td><td style="font-size:.85rem">${a.register_no}</td><td style="font-weight:600;font-size:.88rem">${a.company}</td><td style="font-size:.85rem">${a.role}</td><td style="font-size:.82rem">${a.applied_at}</td><td>${statusBadge(a.status)}</td><td><div class="d-flex gap-1"><select class="filter-select" style="min-width:130px;height:34px;font-size:.82rem;padding:4px 10px" onchange="updateAppStatus(${a.id},this.value)">${['Applied','Under Review','Selected','Rejected'].map(s=>`<option${a.status===s?' selected':''}>${s}</option>`).join('')}</select></div></td></tr>`).join('');
+}
+
+window.setAdminAppFilter=function(f,btn){localStorage.setItem('adminAppFilter',f);renderAppTable();}
+window.updateAppStatus=function(id,status){let apps=getData('applications',DEFAULT_APPLICATIONS);const idx=apps.findIndex(a=>a.id===id);if(idx>=0){apps[idx].status=status;setData('applications',apps);}showAdminFlash(`Status updated to ${status}.`,'success');renderAppTable();}
+
+function renderAnalytics(){
+  const apps=getData('applications',DEFAULT_APPLICATIONS);
+  const students=getData('students',DEFAULT_STUDENTS);
+  const internships=getData('internships',DEFAULT_INTERNSHIPS);
+  const total=apps.length,selected=apps.filter(a=>a.status==='Selected').length,rejected=apps.filter(a=>a.status==='Rejected').length,ur=apps.filter(a=>a.status==='Under Review').length;
+  document.getElementById('analyticsCards').innerHTML=[
+    {label:'Conversion Rate',value:total>0?(Math.round(selected/total*100)+'%'):'0%',icon:'fas fa-percentage',color:'bg-green-soft'},
+    {label:'Avg Apps/Student',value:students.length>0?Math.round(total/students.length*10)/10:0,icon:'fas fa-chart-line',color:'bg-blue-soft'},
+    {label:'Under Review',value:ur,icon:'fas fa-hourglass-half',color:'bg-yellow-soft'},
+    {label:'Rejection Rate',value:total>0?(Math.round(rejected/total*100)+'%'):'0%',icon:'fas fa-times-circle',color:'bg-red-soft'}
+  ].map(c=>`<div class="col-lg-3 col-sm-6"><div class="stat-card"><div class="stat-card-icon ${c.color}"><i class="${c.icon}"></i></div><div class="stat-card-number">${c.value}</div><div class="stat-card-label">${c.label}</div></div></div>`).join('');
+  const companyApps=internships.map(i=>({name:i.company,cnt:apps.filter(a=>a.internship_id===i.id).length})).sort((a,b)=>b.cnt-a.cnt).slice(0,6);
+  if(analyticsBarChart)analyticsBarChart.destroy();
+  const ab=document.getElementById('analyticsBarChart');
+  if(ab)analyticsBarChart=new Chart(ab,{type:'bar',data:{labels:companyApps.map(c=>c.name),datasets:[{label:'Applications',data:companyApps.map(c=>c.cnt),backgroundColor:'rgba(26,86,219,0.85)',borderRadius:8,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:'Inter',size:11}}},y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{font:{family:'Inter',size:11},stepSize:1}}}}});
+  const dVals=[apps.filter(a=>a.status==='Applied').length,ur,selected,rejected];
+  if(analyticsDonutChart)analyticsDonutChart.destroy();
+  const ad=document.getElementById('analyticsDonutChart');
+  if(ad)analyticsDonutChart=new Chart(ad,{type:'doughnut',data:{labels:['Applied','Under Review','Selected','Rejected'],datasets:[{data:dVals,backgroundColor:['#f59e0b','#3b82f6','#10b981','#ef4444'],borderWidth:3,borderColor:'#fff',hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{padding:14,font:{family:'Inter',size:12,weight:'600'}}}}}});
+  // Dept table
+  const depts={};students.forEach(s=>{depts[s.department]=(depts[s.department]||0)+1;});
+  document.getElementById('deptTable').innerHTML=`<table class="table"><thead><tr><th>Department</th><th>Students</th><th>Share</th><th>Distribution</th></tr></thead><tbody>${Object.entries(depts).sort((a,b)=>b[1]-a[1]).map(([d,c])=>{const pct=Math.round(c/students.length*100);return`<tr><td style="font-weight:600">${d}</td><td>${c}</td><td>${pct}%</td><td style="min-width:200px"><div style="background:#f1f5f9;border-radius:100px;height:8px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:100px"></div></div></td></tr>`;}).join('')}</tbody></table>`;
+}
+
+function showAdminTab(tab,link){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.add('d-none'));
+  document.getElementById('atab-'+tab).classList.remove('d-none');
+  document.querySelectorAll('#page-admin-dashboard .sidebar-link').forEach(l=>l.classList.remove('active'));
+  if(link)link.classList.add('active');
+  if(tab==='analytics')renderAnalytics();
+}
+
+function showAdminFlash(msg,type){const el=document.getElementById('adminFlash');el.innerHTML=`<div class="alert flash-alert alert-${type} mb-4"><i class="fas fa-${type==='success'?'check-circle':'exclamation-circle'} me-2"></i>${msg}</div>`;setTimeout(()=>{el.innerHTML='';},4000);}
+
+// ═══════════════════════════════════════════════
+//  SIDEBAR TOGGLES
+// ═══════════════════════════════════════════════
+function toggleSidebar(){document.getElementById('dashSidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('active');}
+function closeSidebar(){document.getElementById('dashSidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('active');}
+function toggleAdminSidebar(){document.getElementById('adminSidebar').classList.toggle('open');document.getElementById('adminSidebarOverlay').classList.toggle('active');}
+function closeAdminSidebar(){document.getElementById('adminSidebar').classList.remove('open');document.getElementById('adminSidebarOverlay').classList.remove('active');}
+
+// ═══════════════════════════════════════════════
+//  UTILITIES
+// ═══════════════════════════════════════════════
+function statusBadge(s){const map={Applied:'status-applied',　'Under Review':'status-under-review',Selected:'status-selected',Rejected:'status-rejected'};const icon={Applied:'clock','Under Review':'search',Selected:'check-circle',Rejected:'times-circle'};return`<span class="status-badge ${map[s]||'status-applied'}"><i class="fas fa-${icon[s]||'circle'}"></i> ${s}</span>`;}
+
+function showToast(msg,type='success'){const t=document.createElement('div');t.style.cssText=`position:fixed;bottom:24px;right:24px;background:${type==='success'?'#10b981':'#f59e0b'};color:#fff;padding:14px 24px;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:9999;animation:fadeInUp .3s ease`;t.innerHTML=`<i class="fas fa-${type==='success'?'check-circle':'info-circle'} me-2"></i>${msg}`;document.body.appendChild(t);setTimeout(()=>t.remove(),3000);}
+
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{document.getElementById('mainNavbar')?.classList.toggle('scrolled',window.scrollY>20);});
+
+// Start on home page
+window.addEventListener('load',()=>goTo('home'));
+</script>
+</body>
+</html>
